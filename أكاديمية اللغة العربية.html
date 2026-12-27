@@ -1,0 +1,2161 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أكاديمية اللغة العربية التدرجية | Arabic Language Learning Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       1. DESIGN SYSTEM & TOKENS (Academic, Publication-Grade, Zero JS/Images/SVG)
+       ========================================================================== */
+    :root {
+      --navy-950: #090e1a;
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --canvas: #f8fafc;
+      --surface: #ffffff;
+
+      --teal-800: #115e59;
+      --teal-700: #0f766e;
+      --teal-500: #14b8a6;
+      --teal-100: #ccfbf1;
+      --teal-50: #f0fdfa;
+
+      --amber-800: #92400e;
+      --amber-700: #b45309;
+      --amber-600: #d97706;
+      --amber-200: #fde68a;
+      --amber-50: #fffbeb;
+
+      --crimson-700: #9f1239;
+      --crimson-200: #fecdd3;
+      --crimson-50: #fff1f2;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+
+      --font-ui: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+      --font-ar: 'Amiri', 'Traditional Arabic', 'Times New Roman', serif;
+      --font-en: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-ui);
+      background-color: var(--canvas);
+      color: var(--navy-900);
+      line-height: 1.72;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--teal-700);
+      outline-offset: 2px;
+    }
+
+    /* Typography Helpers */
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: var(--font-en);
+      display: inline-block;
+    }
+
+    .phonetic {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: var(--font-en);
+      color: var(--teal-700);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .gloss {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: var(--font-en);
+      color: var(--slate-600);
+      font-size: 0.86rem;
+      display: block;
+    }
+
+    .ar-script {
+      font-family: var(--font-ar);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Hidden Radio / Checkbox Inputs */
+    .state-input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       2. ACADEMY HEADER
+       ========================================================================== */
+    .academy-header {
+      background-color: var(--navy-900);
+      color: #ffffff;
+      padding: 2rem 0 1.75rem;
+      border-bottom: 4px solid var(--amber-600);
+      text-align: center;
+    }
+
+    .header-eyebrow {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--amber-200);
+      border: 1px solid rgba(253, 230, 138, 0.35);
+      background-color: rgba(180, 83, 9, 0.22);
+      padding: 0.2rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.02em;
+    }
+
+    .academy-title {
+      font-size: clamp(1.75rem, 3.8vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.3;
+      color: #ffffff;
+    }
+
+    .academy-subtitle {
+      font-size: 1rem;
+      color: var(--slate-300);
+      margin-top: 0.45rem;
+      max-width: 820px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ==========================================================================
+       3. STICKY PURE-CSS LEVEL STEPPER & ADVANCEMENT PROGRESS STRIP
+       ========================================================================== */
+    .stepper-nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background-color: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stepper-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.65rem 0.25rem;
+    }
+
+    .step-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      padding: 0.5rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--slate-200);
+      background-color: var(--surface);
+      color: var(--slate-700);
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+
+    .step-label:hover {
+      border-color: var(--teal-700);
+      background-color: var(--teal-50);
+      color: var(--teal-800);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: var(--slate-100);
+      color: var(--slate-600);
+      font-size: 0.8rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .step-text small {
+      display: block;
+      font-family: var(--font-en);
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--slate-500);
+      line-height: 1.1;
+      direction: ltr;
+      text-align: right;
+    }
+
+    /* CSS Progress Strip */
+    .progress-rail {
+      width: 100%;
+      height: 5px;
+      background-color: var(--slate-100);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 14.28%;
+      background: linear-gradient(90deg, var(--teal-700), var(--amber-600));
+      transition: width 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    /* Active Level Highlighting + Dynamic Progress Bar Width */
+    #lvl-1:checked ~ .stepper-nav label[for="lvl-1"],
+    #lvl-2:checked ~ .stepper-nav label[for="lvl-2"],
+    #lvl-3:checked ~ .stepper-nav label[for="lvl-3"],
+    #lvl-4:checked ~ .stepper-nav label[for="lvl-4"],
+    #lvl-5:checked ~ .stepper-nav label[for="lvl-5"],
+    #lvl-6:checked ~ .stepper-nav label[for="lvl-6"],
+    #lvl-7:checked ~ .stepper-nav label[for="lvl-7"] {
+      background-color: var(--navy-900);
+      border-color: var(--navy-900);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    #lvl-1:checked ~ .stepper-nav label[for="lvl-1"] .step-num,
+    #lvl-2:checked ~ .stepper-nav label[for="lvl-2"] .step-num,
+    #lvl-3:checked ~ .stepper-nav label[for="lvl-3"] .step-num,
+    #lvl-4:checked ~ .stepper-nav label[for="lvl-4"] .step-num,
+    #lvl-5:checked ~ .stepper-nav label[for="lvl-5"] .step-num,
+    #lvl-6:checked ~ .stepper-nav label[for="lvl-6"] .step-num,
+    #lvl-7:checked ~ .stepper-nav label[for="lvl-7"] .step-num {
+      background-color: var(--amber-600);
+      color: #ffffff;
+    }
+
+    #lvl-1:checked ~ .stepper-nav label[for="lvl-1"] small,
+    #lvl-2:checked ~ .stepper-nav label[for="lvl-2"] small,
+    #lvl-3:checked ~ .stepper-nav label[for="lvl-3"] small,
+    #lvl-4:checked ~ .stepper-nav label[for="lvl-4"] small,
+    #lvl-5:checked ~ .stepper-nav label[for="lvl-5"] small,
+    #lvl-6:checked ~ .stepper-nav label[for="lvl-6"] small,
+    #lvl-7:checked ~ .stepper-nav label[for="lvl-7"] small {
+      color: var(--teal-100);
+    }
+
+    #lvl-1:checked ~ .stepper-nav .progress-fill { width: 14.28%; }
+    #lvl-2:checked ~ .stepper-nav .progress-fill { width: 28.57%; }
+    #lvl-3:checked ~ .stepper-nav .progress-fill { width: 42.85%; }
+    #lvl-4:checked ~ .stepper-nav .progress-fill { width: 57.14%; }
+    #lvl-5:checked ~ .stepper-nav .progress-fill { width: 71.42%; }
+    #lvl-6:checked ~ .stepper-nav .progress-fill { width: 85.71%; }
+    #lvl-7:checked ~ .stepper-nav .progress-fill { width: 100%; }
+
+    /* Level Panel Display Logic */
+    .academy-main {
+      flex: 1;
+      padding: 2.25rem 0 4rem;
+    }
+
+    .level-panel {
+      display: none;
+      animation: fadeSlide 0.28s ease forwards;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    #lvl-1:checked ~ .academy-main #panel-lvl-1,
+    #lvl-2:checked ~ .academy-main #panel-lvl-2,
+    #lvl-3:checked ~ .academy-main #panel-lvl-3,
+    #lvl-4:checked ~ .academy-main #panel-lvl-4,
+    #lvl-5:checked ~ .academy-main #panel-lvl-5,
+    #lvl-6:checked ~ .academy-main #panel-lvl-6,
+    #lvl-7:checked ~ .academy-main #panel-lvl-7 {
+      display: block;
+    }
+
+    /* Level Hero Banner */
+    .level-banner {
+      background-color: var(--surface);
+      border: 1px solid var(--slate-200);
+      border-right: 6px solid var(--teal-700);
+      border-radius: var(--radius-md);
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .level-banner.amber { border-right-color: var(--amber-600); }
+    .level-banner.navy { border-right-color: var(--navy-900); }
+
+    .level-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--teal-800);
+      background-color: var(--teal-50);
+      border: 1px solid var(--teal-100);
+      padding: 0.15rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.45rem;
+    }
+
+    .level-banner.amber .level-kicker {
+      color: var(--amber-800);
+      background-color: var(--amber-50);
+      border-color: var(--amber-200);
+    }
+
+    .level-banner h2 {
+      font-size: clamp(1.35rem, 2.8vw, 1.8rem);
+      font-weight: 800;
+      color: var(--navy-900);
+      line-height: 1.3;
+    }
+
+    .level-banner p {
+      color: var(--slate-600);
+      margin-top: 0.3rem;
+      font-size: 0.96rem;
+      max-width: 820px;
+    }
+
+    .level-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--slate-200);
+    }
+
+    .nav-btn {
+      cursor: pointer;
+      display: inline-block;
+      padding: 0.65rem 1.35rem;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.95rem;
+      background-color: var(--navy-900);
+      color: #ffffff;
+      border: 1px solid var(--navy-900);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background-color: var(--teal-700);
+      border-color: var(--teal-700);
+    }
+
+    .nav-btn.outline {
+      background-color: var(--surface);
+      color: var(--navy-900);
+      border-color: var(--slate-300);
+    }
+
+    .nav-btn.outline:hover {
+      background-color: var(--slate-100);
+      border-color: var(--slate-500);
+    }
+
+    /* Sub Headings */
+    .sub-heading {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 2px solid var(--slate-200);
+    }
+
+    .sub-heading h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    .sub-heading .en-tag {
+      font-family: var(--font-en);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--slate-500);
+      direction: ltr;
+    }
+
+    .block-space {
+      margin-bottom: 2.5rem;
+    }
+
+    /* Reusable Academic Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background-color: var(--surface);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      min-width: 620px;
+    }
+
+    .data-table thead th {
+      background-color: var(--navy-900);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.8rem 0.95rem;
+      white-space: nowrap;
+    }
+
+    .data-table tbody td {
+      padding: 0.8rem 0.95rem;
+      border-bottom: 1px solid var(--slate-100);
+      font-size: 0.95rem;
+      vertical-align: middle;
+    }
+
+    .data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table tbody tr:nth-child(even) {
+      background-color: var(--canvas);
+    }
+
+    .data-table .ar-cell {
+      font-family: var(--font-ar);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    /* Color-Coded Badges for Grammar / I'rab */
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .badge-teal { background-color: var(--teal-50); color: var(--teal-800); border: 1px solid var(--teal-100); }
+    .badge-amber { background-color: var(--amber-50); color: var(--amber-800); border: 1px solid var(--amber-200); }
+    .badge-navy { background-color: var(--slate-100); color: var(--navy-900); border: 1px solid var(--slate-300); }
+    .badge-crimson { background-color: var(--crimson-50); color: var(--crimson-700); border: 1px solid var(--crimson-200); }
+
+    /* ==========================================================================
+       4. LEVEL 1: HARAKAT & 28 ARABIC LETTERS
+       ========================================================================== */
+    .harakat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .haraka-card {
+      background-color: var(--surface);
+      border: 1px solid var(--slate-200);
+      border-top: 4px solid var(--amber-600);
+      border-radius: var(--radius-md);
+      padding: 1.05rem 1.15rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .haraka-glyph {
+      font-family: var(--font-ar);
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: var(--amber-700);
+      background-color: var(--amber-50);
+      border: 1px solid var(--amber-200);
+      border-radius: var(--radius-sm);
+      width: 62px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .haraka-info strong {
+      display: block;
+      font-size: 1.02rem;
+      color: var(--navy-900);
+    }
+
+    .alphabet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .letter-card {
+      background-color: var(--surface);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .letter-card:hover {
+      border-color: var(--teal-700);
+      box-shadow: var(--shadow-md);
+    }
+
+    .letter-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--slate-100);
+      padding-bottom: 0.6rem;
+    }
+
+    .letter-glyph {
+      font-family: var(--font-ar);
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: var(--teal-700);
+      line-height: 1.1;
+    }
+
+    .letter-meta {
+      text-align: left;
+      direction: ltr;
+    }
+
+    .letter-name {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      direction: rtl;
+    }
+
+    .vowel-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.35rem;
+      text-align: center;
+    }
+
+    .vowel-box {
+      background-color: var(--canvas);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 0.2rem;
+    }
+
+    .vowel-box span {
+      font-family: var(--font-ar);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--navy-800);
+      display: block;
+      line-height: 1.25;
+    }
+
+    .vowel-box small {
+      font-size: 0.66rem;
+      color: var(--slate-500);
+      display: block;
+    }
+
+    .forms-mini {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      background-color: var(--slate-100);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .forms-mini th {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--slate-500);
+      padding: 0.25rem 0.1rem;
+      border-bottom: 1px solid var(--slate-200);
+      background-color: var(--canvas);
+    }
+
+    .forms-mini td {
+      font-family: var(--font-ar);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      padding: 0.3rem 0.1rem;
+    }
+
+    .letter-ex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: var(--teal-50);
+      border: 1px solid var(--teal-100);
+      border-radius: var(--radius-sm);
+      padding: 0.4rem 0.7rem;
+      margin-top: auto;
+    }
+
+    .letter-ex strong {
+      font-family: var(--font-ar);
+      font-size: 1.25rem;
+      color: var(--teal-800);
+    }
+
+    /* ==========================================================================
+       5. LEVEL 2: VOCABULARY CARDS
+       ========================================================================== */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 0.95rem;
+    }
+
+    .vocab-card {
+      background-color: var(--surface);
+      border: 1px solid var(--slate-200);
+      border-top: 3px solid var(--teal-700);
+      border-radius: var(--radius-md);
+      padding: 1.05rem 0.85rem;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .vocab-card.amber { border-top-color: var(--amber-600); }
+    .vocab-card.navy { border-top-color: var(--navy-900); }
+
+    .vocab-word {
+      font-family: var(--font-ar);
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      line-height: 1.35;
+    }
+
+    .vocab-rule {
+      width: 34px;
+      height: 2px;
+      background-color: var(--slate-200);
+      margin: 0.4rem auto;
+    }
+
+    /* ==========================================================================
+       6. LEVEL 3 & 4 & 5: INFO CARDS, GRAMMAR SENTENCE BOXES, DIALOGUES
+       ========================================================================== */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .info-card {
+      background-color: var(--surface);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.45rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-card h4 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-bottom: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .info-card p {
+      font-size: 0.94rem;
+      color: var(--slate-700);
+    }
+
+    .sentence-demo {
+      background-color: var(--canvas);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.15rem;
+      margin-top: 0.85rem;
+    }
+
+    .sentence-tokens {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: stretch;
+      margin-bottom: 0.65rem;
+    }
+
+    .token-box {
+      background-color: var(--surface);
+      border: 1.5px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.95rem;
+      text-align: center;
+      min-width: 110px;
+    }
+
+    .token-box.subj { border-color: var(--teal-700); background-color: var(--teal-50); }
+    .token-box.pred { border-color: var(--amber-600); background-color: var(--amber-50); }
+    .token-box.obj { border-color: var(--navy-800); background-color: var(--slate-100); }
+
+    .token-word {
+      font-family: var(--font-ar);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      display: block;
+      line-height: 1.3;
+    }
+
+    .token-role {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--slate-700);
+      display: block;
+    }
+
+    /* Dialogue Bubbles */
+    .dialogue-box {
+      background-color: var(--surface);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .dl-line {
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--slate-200);
+      background-color: var(--canvas);
+    }
+
+    .dl-line.speaker-a {
+      border-right: 4px solid var(--teal-700);
+    }
+
+    .dl-line.speaker-b {
+      border-right: 4px solid var(--amber-600);
+      background-color: var(--amber-50);
+    }
+
+    .dl-speaker {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-bottom: 0.15rem;
+    }
+
+    .dl-ar {
+      font-family: var(--font-ar);
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       7. LEVEL 6: 3D FLIP CARDS & PURE-CSS MULTIPLE-CHOICE QUIZ
+       ========================================================================== */
+    .game-panel {
+      background-color: var(--surface);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 1.65rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .game-panel h3 {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-bottom: 0.2rem;
+    }
+
+    .game-lead {
+      color: var(--slate-600);
+      font-size: 0.94rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .flip-card {
+      perspective: 1000px;
+      height: 185px;
+      cursor: pointer;
+      display: block;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card:hover .flip-inner,
+    .state-input:checked + .flip-card .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 1px solid var(--slate-200);
+    }
+
+    .flip-front {
+      background-color: var(--canvas);
+    }
+
+    .flip-ar {
+      font-family: var(--font-ar);
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      line-height: 1.3;
+    }
+
+    .flip-tag {
+      margin-top: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--teal-800);
+      background-color: var(--teal-50);
+      border: 1px solid var(--teal-100);
+      padding: 0.15rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .flip-back {
+      background-color: var(--navy-900);
+      color: #ffffff;
+      transform: rotateY(180deg);
+      border-color: var(--navy-900);
+    }
+
+    .back-en {
+      font-family: var(--font-en);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--amber-200);
+      direction: ltr;
+    }
+
+    .back-ph {
+      font-family: var(--font-en);
+      font-size: 0.85rem;
+      color: var(--teal-100);
+      margin-top: 0.2rem;
+      direction: ltr;
+    }
+
+    .back-note {
+      font-family: var(--font-ar);
+      font-size: 1.1rem;
+      margin-top: 0.5rem;
+      padding-top: 0.4rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      color: #f8fafc;
+    }
+
+    /* Quiz Grid */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .quiz-item {
+      background-color: var(--canvas);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+    }
+
+    .quiz-level {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--amber-800);
+      background-color: var(--amber-50);
+      border: 1px solid var(--amber-200);
+      padding: 0.1rem 0.6rem;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 0.5rem;
+    }
+
+    .quiz-q {
+      font-family: var(--font-ar);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      line-height: 1.45;
+      margin-bottom: 0.2rem;
+    }
+
+    .quiz-sub {
+      font-size: 0.86rem;
+      color: var(--slate-600);
+      margin-bottom: 0.9rem;
+    }
+
+    .quiz-choices {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+    }
+
+    .quiz-opt {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      padding: 0.6rem 0.85rem;
+      background-color: var(--surface);
+      border: 1.5px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--navy-900);
+      transition: all 0.2s ease;
+    }
+
+    .quiz-opt:hover {
+      border-color: var(--teal-700);
+    }
+
+    .fb {
+      display: none;
+      margin-top: 0.8rem;
+      padding: 0.6rem 0.8rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      line-height: 1.55;
+    }
+
+    .fb.ok { background-color: var(--teal-50); color: var(--teal-800); border: 1px solid var(--teal-100); }
+    .fb.err { background-color: var(--crimson-50); color: var(--crimson-700); border: 1px solid var(--crimson-200); }
+
+    /* Sibling Feedback Selectors for 6 Questions */
+    #q1-a:checked ~ .quiz-choices label[for="q1-a"],
+    #q2-b:checked ~ .quiz-choices label[for="q2-b"],
+    #q3-c:checked ~ .quiz-choices label[for="q3-c"],
+    #q4-a:checked ~ .quiz-choices label[for="q4-a"],
+    #q5-b:checked ~ .quiz-choices label[for="q5-b"],
+    #q6-c:checked ~ .quiz-choices label[for="q6-c"] {
+      background-color: var(--teal-700); border-color: var(--teal-700); color: #fff;
+    }
+
+    #q1-b:checked ~ .quiz-choices label[for="q1-b"], #q1-c:checked ~ .quiz-choices label[for="q1-c"],
+    #q2-a:checked ~ .quiz-choices label[for="q2-a"], #q2-c:checked ~ .quiz-choices label[for="q2-c"],
+    #q3-a:checked ~ .quiz-choices label[for="q3-a"], #q3-b:checked ~ .quiz-choices label[for="q3-b"],
+    #q4-b:checked ~ .quiz-choices label[for="q4-b"], #q4-c:checked ~ .quiz-choices label[for="q4-c"],
+    #q5-a:checked ~ .quiz-choices label[for="q5-a"], #q5-c:checked ~ .quiz-choices label[for="q5-c"],
+    #q6-a:checked ~ .quiz-choices label[for="q6-a"], #q6-b:checked ~ .quiz-choices label[for="q6-b"] {
+      background-color: var(--crimson-700); border-color: var(--crimson-700); color: #fff;
+    }
+
+    #q1-a:checked ~ .fb-1-ok, #q2-b:checked ~ .fb-2-ok, #q3-c:checked ~ .fb-3-ok,
+    #q4-a:checked ~ .fb-4-ok, #q5-b:checked ~ .fb-5-ok, #q6-c:checked ~ .fb-6-ok {
+      display: block;
+    }
+
+    #q1-b:checked ~ .fb-1-err, #q1-c:checked ~ .fb-1-err,
+    #q2-a:checked ~ .fb-2-err, #q2-c:checked ~ .fb-2-err,
+    #q3-a:checked ~ .fb-3-err, #q3-b:checked ~ .fb-3-err,
+    #q4-b:checked ~ .fb-4-err, #q4-c:checked ~ .fb-4-err,
+    #q5-a:checked ~ .fb-5-err, #q5-c:checked ~ .fb-5-err,
+    #q6-a:checked ~ .fb-6-err, #q6-b:checked ~ .fb-6-err {
+      display: block;
+    }
+
+    /* ==========================================================================
+       8. LEVEL 7: TIMED VOWELIZED STORIES
+       ========================================================================== */
+    .story-card {
+      background-color: var(--surface);
+      border: 1px solid var(--slate-200);
+      border-right: 5px solid var(--amber-600);
+      border-radius: var(--radius-lg);
+      padding: 1.65rem;
+      margin-bottom: 1.85rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .story-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .story-head h3 {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    .time-pill {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--amber-800);
+      background-color: var(--amber-50);
+      border: 1px solid var(--amber-200);
+      padding: 0.2rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    .timer-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .timer-btn {
+      cursor: pointer;
+      display: inline-block;
+      padding: 0.42rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 700;
+      border: 1.5px solid var(--teal-700);
+      background-color: var(--teal-700);
+      color: #ffffff;
+    }
+
+    .timer-btn.pause {
+      background-color: var(--surface);
+      color: var(--navy-900);
+      border-color: var(--slate-300);
+    }
+
+    .timer-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.2rem;
+    }
+
+    .timer-bar {
+      height: 100%;
+      width: 100%;
+      background-color: var(--teal-700);
+    }
+
+    @keyframes drain {
+      0% { width: 100%; background-color: #0f766e; }
+      60% { background-color: #d97706; }
+      100% { width: 0%; background-color: #9f1239; }
+    }
+
+    #st1-start:checked ~ .timer-track .timer-bar { animation: drain 60s linear forwards; }
+    #st2-start:checked ~ .timer-track .timer-bar { animation: drain 90s linear forwards; }
+    #st3-start:checked ~ .timer-track .timer-bar { animation: drain 120s linear forwards; }
+
+    #st1-pause:checked ~ .timer-track .timer-bar,
+    #st2-pause:checked ~ .timer-track .timer-bar,
+    #st3-pause:checked ~ .timer-track .timer-bar {
+      animation-play-state: paused;
+    }
+
+    #st1-pause:checked ~ .timer-toolbar label[for="st1-pause"],
+    #st2-pause:checked ~ .timer-toolbar label[for="st2-pause"],
+    #st3-pause:checked ~ .timer-toolbar label[for="st3-pause"] {
+      background-color: var(--amber-600);
+      border-color: var(--amber-600);
+      color: #ffffff;
+    }
+
+    .story-text {
+      font-family: var(--font-ar);
+      font-size: clamp(1.32rem, 2.4vw, 1.56rem);
+      line-height: 2.15;
+      color: var(--navy-900);
+      background-color: var(--canvas);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.5rem;
+    }
+
+    .glossary-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.1rem;
+    }
+
+    .gloss-chip {
+      font-size: 0.85rem;
+      background-color: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 999px;
+      padding: 0.2rem 0.75rem;
+      color: var(--navy-800);
+      font-weight: 600;
+    }
+
+    .gloss-chip strong {
+      font-family: var(--font-ar);
+      font-size: 1.05rem;
+      color: var(--teal-800);
+    }
+
+    .story-summary {
+      margin-top: 0.85rem;
+      font-size: 0.9rem;
+      color: var(--slate-600);
+      direction: ltr;
+      text-align: left;
+      font-family: var(--font-en);
+      padding: 0.6rem 0.85rem;
+      background-color: var(--canvas);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--slate-200);
+    }
+
+    .story-check {
+      margin-top: 0.9rem;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      background-color: var(--surface);
+    }
+
+    .story-check summary {
+      cursor: pointer;
+      padding: 0.65rem 1rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--navy-900);
+    }
+
+    .story-check div {
+      padding: 0.75rem 1rem;
+      border-top: 1px solid var(--slate-200);
+      background-color: var(--teal-50);
+      color: var(--teal-800);
+      font-size: 0.94rem;
+    }
+
+    /* ==========================================================================
+       9. FOOTER
+       ========================================================================== */
+    .academy-footer {
+      background-color: var(--navy-900);
+      color: var(--slate-300);
+      padding: 2rem 1rem;
+      text-align: center;
+      font-size: 0.9rem;
+      border-top: 4px solid var(--teal-700);
+    }
+
+    .academy-footer strong {
+      color: #ffffff;
+    }
+
+    @media (max-width: 768px) {
+      .stepper-list {
+        justify-content: flex-start;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 0.65rem;
+      }
+      .step-label {
+        white-space: nowrap;
+      }
+      .alphabet-grid {
+        grid-template-columns: 1fr;
+      }
+      .vocab-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      }
+      .game-panel, .story-card {
+        padding: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PURE-CSS LEVEL CONTROLLERS -->
+  <input type="radio" name="level" id="lvl-1" class="state-input" checked>
+  <input type="radio" name="level" id="lvl-2" class="state-input">
+  <input type="radio" name="level" id="lvl-3" class="state-input">
+  <input type="radio" name="level" id="lvl-4" class="state-input">
+  <input type="radio" name="level" id="lvl-5" class="state-input">
+  <input type="radio" name="level" id="lvl-6" class="state-input">
+  <input type="radio" name="level" id="lvl-7" class="state-input">
+
+  <!-- ACADEMY HEADER -->
+  <header class="academy-header">
+    <div class="container">
+      <div class="header-eyebrow">منهج تدرجي من الصفر إلى الفهم والإعراب والبلاغة</div>
+      <h1 class="academy-title">أَكَادِيمِيَّةُ اللُّغَةِ العَرَبِيَّةِ التَّدَرُّجِيَّةُ</h1>
+      <p class="academy-subtitle">
+        رحلة تعليمية منظمة في سبع مراحل لطلبة الصف الأول الابتدائي ولغير الناطقين بالعربية: الحروف، المفردات، الصرف، النحو، البلاغة والتعبير، الألعاب والاختبارات، والقصص.
+      </p>
+    </div>
+  </header>
+
+  <!-- STICKY LEVEL-STEPPER NAVIGATION -->
+  <nav class="stepper-nav" aria-label="مستويات الأكاديمية">
+    <div class="container">
+      <div class="stepper-list">
+        <label for="lvl-1" class="step-label">
+          <span class="step-num">1</span>
+          <span class="step-text">الحروف والحركات<small>Level 1 · Foundations</small></span>
+        </label>
+        <label for="lvl-2" class="step-label">
+          <span class="step-num">2</span>
+          <span class="step-text">المفردات<small>Level 2 · Vocabulary</small></span>
+        </label>
+        <label for="lvl-3" class="step-label">
+          <span class="step-num">3</span>
+          <span class="step-text">علم الصرف<small>Level 3 · Morphology</small></span>
+        </label>
+        <label for="lvl-4" class="step-label">
+          <span class="step-num">4</span>
+          <span class="step-text">علم النحو<small>Level 4 · Grammar</small></span>
+        </label>
+        <label for="lvl-5" class="step-label">
+          <span class="step-num">5</span>
+          <span class="step-text">البلاغة والتعبير<small>Level 5 · Rhetoric</small></span>
+        </label>
+        <label for="lvl-6" class="step-label">
+          <span class="step-num">6</span>
+          <span class="step-text">ألعاب واختبارات<small>Level 6 · Quizzes</small></span>
+        </label>
+        <label for="lvl-7" class="step-label">
+          <span class="step-num">7</span>
+          <span class="step-text">القصص<small>Timed Stories</small></span>
+        </label>
+      </div>
+    </div>
+    <div class="progress-rail"><div class="progress-fill"></div></div>
+  </nav>
+
+  <main class="academy-main container">
+
+    <!-- ======================================================================
+         LEVEL 1: الأساسيات والحروف (Foundations & Alphabet)
+         ====================================================================== -->
+    <section id="panel-lvl-1" class="level-panel">
+      <div class="level-banner">
+        <div>
+          <span class="level-kicker">المستوى الأول من 7 · Level 1</span>
+          <h2>الأَسَاسِيَّاتُ وَالحُرُوفُ وَالحَرَكَاتُ</h2>
+          <p>تعلّم الحركات الصوتية الست أولاً، ثم تعرّف على الحروف العربية الثمانية والعشرين بأشكالها الأربعة ونطقها الصحيح.</p>
+        </div>
+      </div>
+
+      <!-- Harakat Guide -->
+      <div class="sub-heading">
+        <h3>دَلِيلُ الحَرَكَاتِ وَالضَّبْطِ</h3>
+        <span class="en-tag">Arabic Vowel Marks &amp; Diacritics (Harakat)</span>
+      </div>
+      <div class="harakat-grid">
+        <div class="haraka-card">
+          <div class="haraka-glyph">بَ</div>
+          <div class="haraka-info"><strong>الفَتْحَةُ <span class="phonetic">Fatha /a/</span></strong><span class="gloss">Above letter: كَتَبَ (kataba)</span></div>
+        </div>
+        <div class="haraka-card">
+          <div class="haraka-glyph">بُ</div>
+          <div class="haraka-info"><strong>الضَّمَّةُ <span class="phonetic">Damma /u/</span></strong><span class="gloss">Above letter: كُتُبٌ (kutub)</span></div>
+        </div>
+        <div class="haraka-card">
+          <div class="haraka-glyph">بِ</div>
+          <div class="haraka-info"><strong>الكَسْرَةُ <span class="phonetic">Kasra /i/</span></strong><span class="gloss">Below letter: عِلْمٌ ('ilm)</span></div>
+        </div>
+        <div class="haraka-card">
+          <div class="haraka-glyph">بْ</div>
+          <div class="haraka-info"><strong>السُّكُونُ <span class="phonetic">Sukun (stop)</span></strong><span class="gloss">No vowel: شَمْسٌ (shams)</span></div>
+        </div>
+        <div class="haraka-card">
+          <div class="haraka-glyph">بّ</div>
+          <div class="haraka-info"><strong>الشَّدَّةُ <span class="phonetic">Shadda (double)</span></strong><span class="gloss">Doubled sound: مُعَلِّمٌ (mu'allim)</span></div>
+        </div>
+        <div class="haraka-card">
+          <div class="haraka-glyph">بٌ</div>
+          <div class="haraka-info"><strong>التَّنْوِينُ <span class="phonetic">Tanwin (-un/-an/-in)</span></strong><span class="gloss">Noun ending: قَلَمٌ (qalamun)</span></div>
+        </div>
+      </div>
+
+      <!-- 28 Letters -->
+      <div class="sub-heading">
+        <h3>الحُرُوفُ الهِجَائِيَّةُ (٢٨ حَرْفاً)</h3>
+        <span class="en-tag">28 Arabic Letters with Short Vowels &amp; Positional Forms</span>
+      </div>
+      <div class="alphabet-grid">
+        <article class="letter-card"><div class="letter-top"><div class="letter-glyph">أ</div><div class="letter-meta"><span class="letter-name">أَلِف</span><span class="phonetic">Alif / a</span></div></div><div class="vowel-strip"><div class="vowel-box"><span>أَ</span><small>فتح</small></div><div class="vowel-box"><span>إِ</span><small>كسر</small></div><div class="vowel-box"><span>أُ</span><small>ضم</small></div></div><table class="forms-mini"><thead><tr><th>منفرد</th><th>أول</th><th>وسط</th><th>آخر</th></tr></thead><tbody><tr><td>أ</td><td>أ</td><td>ـأ</td><td>ـأ</td></tr></tbody></table><div class="letter-ex"><strong>أَسَدٌ</strong><span class="gloss">Lion</span></div></article>
+        <article class="letter-card"><div class="letter-top"><div class="letter-glyph">ب</div><div class="letter-meta"><span class="letter-name">بَاء</span><span class="phonetic">Ba / b</span></div></div><div class="vowel-strip"><div class="vowel-box"><span>بَ</span><small>فتح</small></div><div class="vowel-box"><span>بِ</span><small>كسر</small></div><div class="vowel-box"><span>بُ</span><small>ضم</small></div></div><table class="forms-mini"><thead><tr><th>منفرد</th><th>أول</th><th>وسط</th><th>آخر</th></tr></thead><tbody><tr><td>ب</td><td>بـ</td><td>ـبـ</td><td>ـب</td></tr></tbody></table><div class="letter-ex"><strong>بَيْتٌ</strong><span class="gloss">House</span></div></article>
+        <article class="letter-card"><div class="letter-top"><div class="letter-glyph">ت</div><div class="letter-meta"><span class="letter-name">تَاء</span><span class="phonetic">Ta / t</span></div></div><div class="vowel-strip"><div class="vowel-box"><span>تَ</span><small>فتح</small></div><div class="vowel-box"><span>تِ</span><small>كسر</small></div><div class="vowel-box"><span>تُ</span><small>ضم</small></div></div><table class="forms-mini"><thead><tr><th>منفرد</th><th>أول</th><th>وسط</th><th>آخر</th></tr></thead><tbody><tr><td>ت</td><td>تـ</td><td>ـتـ</td><td>ـت</td></tr></tbody></table><div class="letter-ex"><strong>تَمْرٌ</strong><span class="gloss">Dates</span></div></article>
+        <article class="letter-card"><div class="letter-top"><div class="letter-glyph">ث</div><div class="letter-meta"><span class="letter-name">ثَاء</span><span class="phonetic">Tha / th</span></div></div><div class="vowel-strip"><div class="vowel-box"><span>ثَ</span><small>فتح</small></div><div class="vowel-box"><span>ثِ</span><small>كسر</small></div><div class="vowel-box"><span>ثُ</span><small>ضم</small></div></div><table class="forms-mini"><thead><tr><th>منفرد</th><th>أول</th><th>وسط</th><th>آخر</th></tr></thead><tbody><tr><td>ث</td><td>ثـ</td><td>ـثـ</td><td>ـث</td></tr></tbody></table><div class="letter-ex"><strong>ثَمَرٌ</strong><span class="gloss">Fruit</span></div></article>
+        <article class="letter-card"><div class="letter-top"><div class="letter-glyph">ج</div><div class="letter-meta"><span class="letter-name">جِيم</span><span class="phonetic">Jim / j</span></div></div><div class="vowel-strip"><div class="vowel-box"><span>جَ</span><small>فتح</small></div><div class="vowel-box"><span>جِ</span><small>كسر</small></div><div class="vowel-box"><span>جُ</span><small>ضم</small></div></div><table class="forms-mini"><thead><tr><th>منفرد</th><th>أول</th><th>وسط</th><th>آخر</th></tr></thead><tbody><tr><td>ج</td><td>جـ</td><td>ـجـ</td><td>ـج</td></tr></tbody></table><div class="letter-ex"><strong>جَمَلٌ</strong><span class="gloss">Camel</span></div></article>
+        <article class="letter-card"><div class="letter-top"><div class="letter-glyph">ح</div><div class="letter-meta"><span class="letter-name">حَاء</span><span class="phonetic">Ha / ħ</span></div></div><div class="vowel-strip"><div class="vowel-box"><span>حَ</span><small>فتح</small></div><div class="vowel-box"><span>حِ</span><small>كسر</small></div><div class="vowel-box"><span>حُ</span><small>ضم</small></div></div><table class="forms-mini"><thead><tr><th>منفرد</th><th>أول</th><th>وسط</th><th>آخر</th></tr></thead><tbody><tr><td>ح</td><td>حـ</td><td>ـحـ</td><td>ـح</td></tr></tbody></table><div class="letter-ex"><strong>حَقْلٌ</strong><span class="gloss">Field</span></div></article>
+        <article class="letter-card"><div class="letter-top"><div class="letter-glyph">خ</div><div class="letter-meta"><span class="letter-name">خَاء</span><span class="phonetic">Kha / kh</span></div></div><div class="vowel-strip"><div class="vowel-box"><span>خَ</span><small>فتح</small></div><div class="vowel-box"><span>خِ</span><small>كسر</small></div><div class="vowel-box"><span>خُ</span><small>ضم</small></div></div><table class="forms-mini"><thead><tr><th>منفرد</th><th>أول</th><th>وسط</th><th>آخر</th></tr></thead><tbody><tr><td>خ</td><td>خـ</td><td>ـخـ</td><td>ـخ</td></tr></tbody></table><div class="letter-ex"><strong>خُبْزٌ</strong><span class="gloss">Bread</span></div></article>
+        <article class="letter-card"><div class="letter-top"><div class="letter-glyph">د</div><div class="letter-meta"><span class="letter-name">دَال</span><span class="phonetic">Dal / d</span></div></div><div class="vowel-strip"><div class="vowel-box"><span>دَ</span><small>فتح</small></div><div class="vowel-box"><span>دِ</span><small>كسر</small></div><div class="vowel-box"><span>دُ</span><small>ضم</small></div></div><table class="forms-mini"><thead><tr><th>منفرد</th><th>أول</th><th>وسط</th><th>آخر</th></tr></thead><tbody><tr><td>د</td><td>د</td><td>ـد</td><td>ـد</td></tr></tbody></table><div class="letter-ex"><strong>دَارٌ</strong><span class="gloss">Home</span></div></article>
+        <article class="letter-card"><div class="letter-top"><div class="letter-glyph">ذ</div><div class="letter-meta"><span class="letter-name">ذَال</span><span class="phonetic">Dhal / dh</span></div></div><div class="vowel-strip"><div class="vowel-box"><span>ذَ</span><small>فتح</small></div><div class="vowel-box"><span>ذِ</span><small>كسر</small></div><div class="vowel-box"><span>ذُ</span><small>ضم</small></div></div><table class="forms-mini"><thead><tr><th>منفرد</th><th>أول</th><th>وسط</th><th>آخر</th></tr></thead><tbody><tr><td>ذ</td><td>ذ</td><td>ـذ</td><td>ـذ</td></tr></tbody></table><div class="letter-ex"><strong>ذَهَبٌ</strong><span class="gloss">Gold</span></div></article>
+        <article class="letter-card"><div class="letter-top"><div class="letter-glyph">ر</div><div class="letter-meta"><span class="letter-name">رَاء</span><span class="phonetic">Ra / r</span></div></div><div class="vowel-strip"><div class="vowel-box"><span>رَ</span><small>فتح</small></div><div class="vowel-box"><span>رِ</span><small>كسر</small></div><div class="vowel-box"><span>رُ</span><small>ضم</small></div></div><table class="forms-mini"><thead><tr><th>منفرد</th><th>أول</th><th>وسط</th><th>آخر</th></tr></thead><tbody><tr><td>ر</td><td>ر</td><td>ـر</td><td>ـر</td></tr></tbody></table><div class="letter-ex"><strong>رَمْلٌ</strong><span class="gloss">Sand</span></div></article>
+        <article class="letter-card"><div class="letter-top"><div class="letter-glyph">ز</div><div class="letter-meta"><span class="letter-name">زَاي</span><span class="phonetic">Zay / z</span></div></div><div class="vowel-strip"><div class="vowel-box"><span>زَ</span><small>فتح</small></div><div class="vowel-box"><span>زِ</span><small>كسر</small></div><div class="vowel-box"><span>زُ</span><small>ضم</small></div></div><table class="forms-mini"><thead><tr><th>منفرد</th><th>أول</th><th>وسط</th><th>آخر</th></tr></thead><tbody><tr><td>ز</td><td>ز</td><td>ـز</td><td>ـز</td></tr></tbody></table><div class="letter-ex"><strong>زَهْرٌ</strong><span class="gloss">Flower</span></div></article>
+        <article class="letter-card"><div class="letter-top"><div class="letter-glyph">س</div><div class="letter-meta"><span class="letter-name">سِين</span><span class="phonetic">Sin / s</span></div></div><div class="vowel-strip"><div class="vowel-box"><span>سَ</span><small>فتح</small></div><div class="vowel-box"><span>سِ</span><small>كسر</small></div><div class="vowel-box"><span>سُ</span><small>ضم</small></div></div><table class="forms-mini"><thead><tr><th>منفرد</th><th>أول</th><th>وسط</th><th>آخر</th></tr></thead><tbody><tr><td>س</td><td>سـ</td><td>ـسـ</td><td>ـس</td></tr></tbody></table><div class="letter-ex"><strong>سُوقٌ</strong><span class="gloss">Market</span></div></article>
+        <article class="letter-card"><div class="letter-top"><div class="letter-glyph">ش</div><div class="letter-meta"><span class="letter-name">شِين</span><span class="phonetic">Shin / sh</span></div></div><div class="vowel-strip"><div class="vowel-box"><span>شَ</span><small>فتح</small></div><div class="vowel-box"><span>شِ</span><small>كسر</small></div><div class="vowel-box"><span>شُ</span><small>ضم</small></div></div><table class="forms-mini"><thead><tr><th>منفرد</th><th>أول</th><th>وسط</th><th>آخر</th></tr></thead><tbody><tr><td>ش</td><td>شـ</td><td>ـشـ</td><td>ـش</td></tr></tbody></table><div class="letter-ex"><strong>شَمْسٌ</strong><span class="gloss">Sun</span></div></article>
+        <article class="letter-card"><div class="letter-top"><div class="letter-glyph">ص</div><div class="letter-meta"><span class="letter-name">صَاد</span><span class="phonetic">Sad / sˤ</span></div></div><div class="vowel-strip"><div class="vowel-box"><span>صَ</span><small>فتح</small></div><div class="vowel-box"><span>صِ</span><small>كسر</small></div><div class="vowel-box"><span>صُ</span><small>ضم</small></div></div><table class="forms-mini"><thead><tr><th>منفرد</th><th>أول</th><th>وسط</th><th>آخر</th></tr></thead><tbody><tr><td>ص</td><td>صـ</td><td>ـصـ</td><td>ـص</td></tr></tbody></table><div class="letter-ex"><strong>صَخْرٌ</strong><span class="gloss">Rock</span></div></article>
+        <article class="letter-card"><div class="letter-top"><div class="letter-glyph">ض</div><div class="letter-meta"><span class="letter-name">ضَاد</span><span class="phonetic">Dad / dˤ</span></div></div><div class="vowel-strip"><div class="vowel-box"><span>ضَ</span><small>فتح</small></div><div class="vowel-box"><span>ضِ</span><small>كسر</small></div><div class="vowel-box"><span>ضُ</span><small>ضم</small></div></div><table class="forms-mini"><thead><tr><th>منفرد</th><th>أول</th><th>وسط</th><th>آخر</th></tr></thead><tbody><tr><td>ض</td><td>ضـ</td><td>ـضـ</td><td>ـض</td></tr></tbody></table><div class="letter-ex"><strong>ضَوْءٌ</strong><span class="gloss">Light</span></div></article>
+        <article class="letter-card"><div class="letter-top"><div class="letter-glyph">ط</div><div class="letter-meta"><span class="letter-name">طَاء</span><span class="phonetic">Ta / tˤ</span></div></div><div class="vowel-strip"><div class="vowel-box"><span>طَ</span><small>فتح</small></div><div class="vowel-box"><span>طِ</span><small>كسر</small></div><div class="vowel-box"><span>طُ</span><small>ضم</small></div></div><table class="forms-mini"><thead><tr><th>منفرد</th><th>أول</th><th>وسط</th><th>آخر</th></tr></thead><tbody><tr><td>ط</td><td>طـ</td><td>ـطـ</td><td>ـط</td></tr></tbody></table><div class="letter-ex"><strong>طِينٌ</strong><span class="gloss">Clay</span></div></article>
+        <article class="letter-card"><div class="letter-top"><div class="letter-glyph">ظ</div><div class="letter-meta"><span class="letter-name">ظَاء</span><span class="phonetic">Dha / ðˤ</span></div></div><div class="vowel-strip"><div class="vowel-box"><span>ظَ</span><small>فتح</small></div><div class="vowel-box"><span>ظِ</span><small>كسر</small></div><div class="vowel-box"><span>ظُ</span><small>ضم</small></div></div><table class="forms-mini"><thead><tr><th>منفرد</th><th>أول</th><th>وسط</th><th>آخر</th></tr></thead><tbody><tr><td>ظ</td><td>ظـ</td><td>ـظـ</td><td>ـظ</td></tr></tbody></table><div class="letter-ex"><strong>ظِلٌّ</strong><span class="gloss">Shadow</span></div></article>
+        <article class="letter-card"><div class="letter-top"><div class="letter-glyph">ع</div><div class="letter-meta"><span class="letter-name">عَيْن</span><span class="phonetic">Ayn / ʕ</span></div></div><div class="vowel-strip"><div class="vowel-box"><span>عَ</span><small>فتح</small></div><div class="vowel-box"><span>عِ</span><small>كسر</small></div><div class="vowel-box"><span>عُ</span><small>ضم</small></div></div><table class="forms-mini"><thead><tr><th>منفرد</th><th>أول</th><th>وسط</th><th>آخر</th></tr></thead><tbody><tr><td>ع</td><td>عـ</td><td>ـعـ</td><td>ـع</td></tr></tbody></table><div class="letter-ex"><strong>عِلْمٌ</strong><span class="gloss">Knowledge</span></div></article>
+        <article class="letter-card"><div class="letter-top"><div class="letter-glyph">غ</div><div class="letter-meta"><span class="letter-name">غَيْن</span><span class="phonetic">Ghayn / gh</span></div></div><div class="vowel-strip"><div class="vowel-box"><span>غَ</span><small>فتح</small></div><div class="vowel-box"><span>غِ</span><small>كسر</small></div><div class="vowel-box"><span>غُ</span><small>ضم</small></div></div><table class="forms-mini"><thead><tr><th>منفرد</th><th>أول</th><th>وسط</th><th>آخر</th></tr></thead><tbody><tr><td>غ</td><td>غـ</td><td>ـغـ</td><td>ـغ</td></tr></tbody></table><div class="letter-ex"><strong>غَزَالٌ</strong><span class="gloss">Gazelle</span></div></article>
+        <article class="letter-card"><div class="letter-top"><div class="letter-glyph">ف</div><div class="letter-meta"><span class="letter-name">فَاء</span><span class="phonetic">Fa / f</span></div></div><div class="vowel-strip"><div class="vowel-box"><span>فَ</span><small>فتح</small></div><div class="vowel-box"><span>فِ</span><small>كسر</small></div><div class="vowel-box"><span>فُ</span><small>ضم</small></div></div><table class="forms-mini"><thead><tr><th>منفرد</th><th>أول</th><th>وسط</th><th>آخر</th></tr></thead><tbody><tr><td>ف</td><td>فـ</td><td>ـفـ</td><td>ـف</td></tr></tbody></table><div class="letter-ex"><strong>فَحْمٌ</strong><span class="gloss">Coal</span></div></article>
+        <article class="letter-card"><div class="letter-top"><div class="letter-glyph">ق</div><div class="letter-meta"><span class="letter-name">قَاف</span><span class="phonetic">Qaf / q</span></div></div><div class="vowel-strip"><div class="vowel-box"><span>قَ</span><small>فتح</small></div><div class="vowel-box"><span>قِ</span><small>كسر</small></div><div class="vowel-box"><span>قُ</span><small>ضم</small></div></div><table class="forms-mini"><thead><tr><th>منفرد</th><th>أول</th><th>وسط</th><th>آخر</th></tr></thead><tbody><tr><td>ق</td><td>قـ</td><td>ـقـ</td><td>ـق</td></tr></tbody></table><div class="letter-ex"><strong>قَمَرٌ</strong><span class="gloss">Moon</span></div></article>
+        <article class="letter-card"><div class="letter-top"><div class="letter-glyph">ك</div><div class="letter-meta"><span class="letter-name">كَاف</span><span class="phonetic">Kaf / k</span></div></div><div class="vowel-strip"><div class="vowel-box"><span>كَ</span><small>فتح</small></div><div class="vowel-box"><span>كِ</span><small>كسر</small></div><div class="vowel-box"><span>كُ</span><small>ضم</small></div></div><table class="forms-mini"><thead><tr><th>منفرد</th><th>أول</th><th>وسط</th><th>آخر</th></tr></thead><tbody><tr><td>ك</td><td>كـ</td><td>ـكـ</td><td>ـك</td></tr></tbody></table><div class="letter-ex"><strong>كَوْكَبٌ</strong><span class="gloss">Planet</span></div></article>
+        <article class="letter-card"><div class="letter-top"><div class="letter-glyph">ل</div><div class="letter-meta"><span class="letter-name">لَام</span><span class="phonetic">Lam / l</span></div></div><div class="vowel-strip"><div class="vowel-box"><span>لَ</span><small>فتح</small></div><div class="vowel-box"><span>لِ</span><small>كسر</small></div><div class="vowel-box"><span>لُ</span><small>ضم</small></div></div><table class="forms-mini"><thead><tr><th>منفرد</th><th>أول</th><th>وسط</th><th>آخر</th></tr></thead><tbody><tr><td>ل</td><td>لـ</td><td>ـلـ</td><td>ـل</td></tr></tbody></table><div class="letter-ex"><strong>لَيْلٌ</strong><span class="gloss">Night</span></div></article>
+        <article class="letter-card"><div class="letter-top"><div class="letter-glyph">م</div><div class="letter-meta"><span class="letter-name">مِيم</span><span class="phonetic">Mim / m</span></div></div><div class="vowel-strip"><div class="vowel-box"><span>مَ</span><small>فتح</small></div><div class="vowel-box"><span>مِ</span><small>كسر</small></div><div class="vowel-box"><span>مُ</span><small>ضم</small></div></div><table class="forms-mini"><thead><tr><th>منفرد</th><th>أول</th><th>وسط</th><th>آخر</th></tr></thead><tbody><tr><td>م</td><td>مـ</td><td>ـمـ</td><td>ـم</td></tr></tbody></table><div class="letter-ex"><strong>مِيزَانٌ</strong><span class="gloss">Scale</span></div></article>
+        <article class="letter-card"><div class="letter-top"><div class="letter-glyph">ن</div><div class="letter-meta"><span class="letter-name">نُون</span><span class="phonetic">Nun / n</span></div></div><div class="vowel-strip"><div class="vowel-box"><span>نَ</span><small>فتح</small></div><div class="vowel-box"><span>نِ</span><small>كسر</small></div><div class="vowel-box"><span>نُ</span><small>ضم</small></div></div><table class="forms-mini"><thead><tr><th>منفرد</th><th>أول</th><th>وسط</th><th>آخر</th></tr></thead><tbody><tr><td>ن</td><td>نـ</td><td>ـنـ</td><td>ـن</td></tr></tbody></table><div class="letter-ex"><strong>نَجْمٌ</strong><span class="gloss">Star</span></div></article>
+        <article class="letter-card"><div class="letter-top"><div class="letter-glyph">هـ</div><div class="letter-meta"><span class="letter-name">هَاء</span><span class="phonetic">Ha / h</span></div></div><div class="vowel-strip"><div class="vowel-box"><span>هَ</span><small>فتح</small></div><div class="vowel-box"><span>هِ</span><small>كسر</small></div><div class="vowel-box"><span>هُ</span><small>ضم</small></div></div><table class="forms-mini"><thead><tr><th>منفرد</th><th>أول</th><th>وسط</th><th>آخر</th></tr></thead><tbody><tr><td>ه</td><td>هـ</td><td>ـهـ</td><td>ـه</td></tr></tbody></table><div class="letter-ex"><strong>هِلَالٌ</strong><span class="gloss">Crescent</span></div></article>
+        <article class="letter-card"><div class="letter-top"><div class="letter-glyph">و</div><div class="letter-meta"><span class="letter-name">وَاو</span><span class="phonetic">Waw / w</span></div></div><div class="vowel-strip"><div class="vowel-box"><span>وَ</span><small>فتح</small></div><div class="vowel-box"><span>وِ</span><small>كسر</small></div><div class="vowel-box"><span>وُ</span><small>ضم</small></div></div><table class="forms-mini"><thead><tr><th>منفرد</th><th>أول</th><th>وسط</th><th>آخر</th></tr></thead><tbody><tr><td>و</td><td>و</td><td>ـو</td><td>ـو</td></tr></tbody></table><div class="letter-ex"><strong>وَادٍ</strong><span class="gloss">Valley</span></div></article>
+        <article class="letter-card"><div class="letter-top"><div class="letter-glyph">ي</div><div class="letter-meta"><span class="letter-name">يَاء</span><span class="phonetic">Ya / y</span></div></div><div class="vowel-strip"><div class="vowel-box"><span>يَ</span><small>فتح</small></div><div class="vowel-box"><span>يِ</span><small>كسر</small></div><div class="vowel-box"><span>يُ</span><small>ضم</small></div></div><table class="forms-mini"><thead><tr><th>منفرد</th><th>أول</th><th>وسط</th><th>آخر</th></tr></thead><tbody><tr><td>ي</td><td>يـ</td><td>ـيـ</td><td>ـي</td></tr></tbody></table><div class="letter-ex"><strong>يَدٌ</strong><span class="gloss">Hand</span></div></article>
+      </div>
+
+      <div class="level-footer-nav">
+        <span class="phonetic">End of Level 1</span>
+        <label for="lvl-2" class="nav-btn">الانتقال إلى المستوى الثاني: المفردات</label>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         LEVEL 2: المفردات والعالم المحيط (Core Vocabulary)
+         ====================================================================== -->
+    <section id="panel-lvl-2" class="level-panel">
+      <div class="level-banner amber">
+        <div>
+          <span class="level-kicker">المستوى الثاني من 7 · Level 2</span>
+          <h2>المُفْرَدَاتُ وَالعَالَمُ المُحِيطُ</h2>
+          <p>مفردات مشكولة تغطي الإنسان، والحيوانات، والنباتات، والأرض، والكواكب والسماوات، والحضارات القديمة، والمواد المرتبطة بالأرض، والمهن والتجارة.</p>
+        </div>
+      </div>
+
+      <div class="block-space">
+        <div class="sub-heading"><h3>١. الإِنْسَانُ (الجسم والأسرة والأفعال)</h3><span class="en-tag">Human</span></div>
+        <div class="vocab-grid">
+          <div class="vocab-card"><div class="vocab-word">أَبٌ</div><div class="vocab-rule"></div><span class="phonetic">ab</span><span class="gloss">Father</span></div>
+          <div class="vocab-card"><div class="vocab-word">أُمٌّ</div><div class="vocab-rule"></div><span class="phonetic">umm</span><span class="gloss">Mother</span></div>
+          <div class="vocab-card"><div class="vocab-word">يَدٌ</div><div class="vocab-rule"></div><span class="phonetic">yad</span><span class="gloss">Hand</span></div>
+          <div class="vocab-card"><div class="vocab-word">عَيْنٌ</div><div class="vocab-rule"></div><span class="phonetic">ayn</span><span class="gloss">Eye</span></div>
+          <div class="vocab-card"><div class="vocab-word">قَلْبٌ</div><div class="vocab-rule"></div><span class="phonetic">qalb</span><span class="gloss">Heart</span></div>
+          <div class="vocab-card"><div class="vocab-word">قَرَأَ</div><div class="vocab-rule"></div><span class="phonetic">qara'a</span><span class="gloss">He read</span></div>
+        </div>
+      </div>
+
+      <div class="block-space">
+        <div class="sub-heading"><h3>٢. البَهَائِمُ وَالحَيَوَانَاتُ</h3><span class="en-tag">Animals &amp; Livestock</span></div>
+        <div class="vocab-grid">
+          <div class="vocab-card amber"><div class="vocab-word">جَمَلٌ</div><div class="vocab-rule"></div><span class="phonetic">jamal</span><span class="gloss">Camel</span></div>
+          <div class="vocab-card amber"><div class="vocab-word">حِصَانٌ</div><div class="vocab-rule"></div><span class="phonetic">hisan</span><span class="gloss">Horse</span></div>
+          <div class="vocab-card amber"><div class="vocab-word">بَقَرَةٌ</div><div class="vocab-rule"></div><span class="phonetic">baqara</span><span class="gloss">Cow</span></div>
+          <div class="vocab-card amber"><div class="vocab-word">شَاةٌ</div><div class="vocab-rule"></div><span class="phonetic">shat</span><span class="gloss">Sheep</span></div>
+          <div class="vocab-card amber"><div class="vocab-word">غَزَالٌ</div><div class="vocab-rule"></div><span class="phonetic">ghazal</span><span class="gloss">Gazelle</span></div>
+          <div class="vocab-card amber"><div class="vocab-word">نَمْلَةٌ</div><div class="vocab-rule"></div><span class="phonetic">namla</span><span class="gloss">Ant</span></div>
+        </div>
+      </div>
+
+      <div class="block-space">
+        <div class="sub-heading"><h3>٣. النَّبَاتَاتُ</h3><span class="en-tag">Plants</span></div>
+        <div class="vocab-grid">
+          <div class="vocab-card"><div class="vocab-word">شَجَرَةٌ</div><div class="vocab-rule"></div><span class="phonetic">shajara</span><span class="gloss">Tree</span></div>
+          <div class="vocab-card"><div class="vocab-word">نَخْلَةٌ</div><div class="vocab-rule"></div><span class="phonetic">nakhla</span><span class="gloss">Palm tree</span></div>
+          <div class="vocab-card"><div class="vocab-word">قَمْحٌ</div><div class="vocab-rule"></div><span class="phonetic">qamh</span><span class="gloss">Wheat</span></div>
+          <div class="vocab-card"><div class="vocab-word">شَعِيرٌ</div><div class="vocab-rule"></div><span class="phonetic">sha'ir</span><span class="gloss">Barley</span></div>
+          <div class="vocab-card"><div class="vocab-word">جِذْرٌ</div><div class="vocab-rule"></div><span class="phonetic">jidhr</span><span class="gloss">Root</span></div>
+          <div class="vocab-card"><div class="vocab-word">ثَمَرٌ</div><div class="vocab-rule"></div><span class="phonetic">thamar</span><span class="gloss">Fruit</span></div>
+        </div>
+      </div>
+
+      <div class="block-space">
+        <div class="sub-heading"><h3>٤. الأَرْضُ وَالطَّبِيعَةُ وَالأَشْيَاءُ البَسِيطَةُ</h3><span class="en-tag">Earth &amp; Simple Objects</span></div>
+        <div class="vocab-grid">
+          <div class="vocab-card navy"><div class="vocab-word">جَبَلٌ</div><div class="vocab-rule"></div><span class="phonetic">jabal</span><span class="gloss">Mountain</span></div>
+          <div class="vocab-card navy"><div class="vocab-word">نَهْرٌ</div><div class="vocab-rule"></div><span class="phonetic">nahr</span><span class="gloss">River</span></div>
+          <div class="vocab-card navy"><div class="vocab-word">وَادٍ</div><div class="vocab-rule"></div><span class="phonetic">wadin</span><span class="gloss">Valley</span></div>
+          <div class="vocab-card navy"><div class="vocab-word">بَيْتٌ</div><div class="vocab-rule"></div><span class="phonetic">bayt</span><span class="gloss">House</span></div>
+          <div class="vocab-card navy"><div class="vocab-word">بَابٌ</div><div class="vocab-rule"></div><span class="phonetic">bab</span><span class="gloss">Door</span></div>
+          <div class="vocab-card navy"><div class="vocab-word">سَاقِيَةٌ</div><div class="vocab-rule"></div><span class="phonetic">saqiya</span><span class="gloss">Waterwheel</span></div>
+        </div>
+      </div>
+
+      <div class="block-space">
+        <div class="sub-heading"><h3>٥. الكَوَاكِبُ وَالنُّجُومُ وَالسَّمَاوَاتُ</h3><span class="en-tag">Planets, Stars &amp; Skies</span></div>
+        <div class="vocab-grid">
+          <div class="vocab-card amber"><div class="vocab-word">شَمْسٌ</div><div class="vocab-rule"></div><span class="phonetic">shams</span><span class="gloss">Sun</span></div>
+          <div class="vocab-card amber"><div class="vocab-word">قَمَرٌ</div><div class="vocab-rule"></div><span class="phonetic">qamar</span><span class="gloss">Moon</span></div>
+          <div class="vocab-card amber"><div class="vocab-word">نَجْمٌ</div><div class="vocab-rule"></div><span class="phonetic">najm</span><span class="gloss">Star</span></div>
+          <div class="vocab-card amber"><div class="vocab-word">كَوْكَبٌ</div><div class="vocab-rule"></div><span class="phonetic">kawkab</span><span class="gloss">Planet</span></div>
+          <div class="vocab-card amber"><div class="vocab-word">سَمَاءٌ</div><div class="vocab-rule"></div><span class="phonetic">sama'</span><span class="gloss">Sky / Heaven</span></div>
+          <div class="vocab-card amber"><div class="vocab-word">مَجَرَّةٌ</div><div class="vocab-rule"></div><span class="phonetic">majarra</span><span class="gloss">Galaxy</span></div>
+        </div>
+      </div>
+
+      <div class="block-space">
+        <div class="sub-heading"><h3>٦. الحَضَارَاتُ القَدِيمَةُ</h3><span class="en-tag">Ancient Civilizations</span></div>
+        <div class="vocab-grid">
+          <div class="vocab-card amber"><div class="vocab-word">مَعْبَدٌ</div><div class="vocab-rule"></div><span class="phonetic">ma'bad</span><span class="gloss">Temple</span></div>
+          <div class="vocab-card amber"><div class="vocab-word">نَقْشٌ</div><div class="vocab-rule"></div><span class="phonetic">naqsh</span><span class="gloss">Inscription</span></div>
+          <div class="vocab-card amber"><div class="vocab-word">مَدِينَةٌ</div><div class="vocab-rule"></div><span class="phonetic">madina</span><span class="gloss">City</span></div>
+          <div class="vocab-card amber"><div class="vocab-word">سُورٌ</div><div class="vocab-rule"></div><span class="phonetic">sur</span><span class="gloss">Wall</span></div>
+        </div>
+      </div>
+
+      <div class="block-space">
+        <div class="sub-heading"><h3>٧. مَوَادٌّ مُرْتَبِطَةٌ بِالأَرْضِ</h3><span class="en-tag">Earth-Attached Materials</span></div>
+        <div class="vocab-grid">
+          <div class="vocab-card"><div class="vocab-word">طِينٌ</div><div class="vocab-rule"></div><span class="phonetic">tin</span><span class="gloss">Clay</span></div>
+          <div class="vocab-card"><div class="vocab-word">حَجَرٌ</div><div class="vocab-rule"></div><span class="phonetic">hajar</span><span class="gloss">Stone</span></div>
+          <div class="vocab-card"><div class="vocab-word">رَمْلٌ</div><div class="vocab-rule"></div><span class="phonetic">raml</span><span class="gloss">Sand</span></div>
+          <div class="vocab-card"><div class="vocab-word">نُحَاسٌ</div><div class="vocab-rule"></div><span class="phonetic">nuhas</span><span class="gloss">Copper</span></div>
+          <div class="vocab-card"><div class="vocab-word">حَدِيدٌ</div><div class="vocab-rule"></div><span class="phonetic">hadid</span><span class="gloss">Iron</span></div>
+          <div class="vocab-card"><div class="vocab-word">مِلْحٌ</div><div class="vocab-rule"></div><span class="phonetic">milh</span><span class="gloss">Salt</span></div>
+          <div class="vocab-card"><div class="vocab-word">فَحْمٌ</div><div class="vocab-rule"></div><span class="phonetic">fahm</span><span class="gloss">Coal</span></div>
+          <div class="vocab-card"><div class="vocab-word">مَاءٌ</div><div class="vocab-rule"></div><span class="phonetic">ma'</span><span class="gloss">Water</span></div>
+        </div>
+      </div>
+
+      <div class="block-space">
+        <div class="sub-heading"><h3>٨. المِهَنُ وَالتِّجَارَةُ الأَسَاسِيَّةُ</h3><span class="en-tag">Trades &amp; Basic Crafts</span></div>
+        <div class="vocab-grid">
+          <div class="vocab-card navy"><div class="vocab-word">نَجَّارٌ</div><div class="vocab-rule"></div><span class="phonetic">najjar</span><span class="gloss">Carpenter</span></div>
+          <div class="vocab-card navy"><div class="vocab-word">حَدَّادٌ</div><div class="vocab-rule"></div><span class="phonetic">haddad</span><span class="gloss">Blacksmith</span></div>
+          <div class="vocab-card navy"><div class="vocab-word">فَلَّاحٌ</div><div class="vocab-rule"></div><span class="phonetic">fallah</span><span class="gloss">Farmer</span></div>
+          <div class="vocab-card navy"><div class="vocab-word">خَبَّازٌ</div><div class="vocab-rule"></div><span class="phonetic">khabbaz</span><span class="gloss">Baker</span></div>
+          <div class="vocab-card navy"><div class="vocab-word">بَنَّاءٌ</div><div class="vocab-rule"></div><span class="phonetic">banna'</span><span class="gloss">Mason</span></div>
+          <div class="vocab-card navy"><div class="vocab-word">تَاجِرٌ</div><div class="vocab-rule"></div><span class="phonetic">tajir</span><span class="gloss">Merchant</span></div>
+          <div class="vocab-card navy"><div class="vocab-word">مِيزَانٌ</div><div class="vocab-rule"></div><span class="phonetic">mizan</span><span class="gloss">Scale / Balance</span></div>
+          <div class="vocab-card navy"><div class="vocab-word">سُوقٌ</div><div class="vocab-rule"></div><span class="phonetic">suq</span><span class="gloss">Market</span></div>
+          <div class="vocab-card navy"><div class="vocab-word">قُمَاشٌ</div><div class="vocab-rule"></div><span class="phonetic">qumash</span><span class="gloss">Fabric / Cloth</span></div>
+        </div>
+      </div>
+
+      <div class="level-footer-nav">
+        <label for="lvl-1" class="nav-btn outline">السابق: المستوى الأول</label>
+        <label for="lvl-3" class="nav-btn">التالي: علم الصرف</label>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         LEVEL 3: علم الصرف (Morphology & Word Patterns)
+         ====================================================================== -->
+    <section id="panel-lvl-3" class="level-panel">
+      <div class="level-banner">
+        <div>
+          <span class="level-kicker">المستوى الثالث من 7 · Level 3</span>
+          <h2>عِلْمُ الصَّرْفِ وَأَوْزَانُ الكَلِمَاتِ</h2>
+          <p>تعرّف على سرّ اللغة العربية: كيف يُولِّد الجذر الثلاثي الواحد عشرات الكلمات على أوزان منتظمة، وكيف نميّز المفرد والمثنى والجمع والمذكر والمؤنث.</p>
+        </div>
+      </div>
+
+      <!-- Trilateral Roots Table -->
+      <div class="block-space">
+        <div class="sub-heading">
+          <h3>١. الجَذْرُ الثُّلَاثِيُّ وَالاشْتِقَاقُ</h3>
+          <span class="en-tag">Trilateral Root Derivation (ك-ت-ب، ع-ل-م، ص-ن-ع)</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>الجذر</th>
+                <th>فعل ماضٍ (Past)</th>
+                <th>مضارع (Present)</th>
+                <th>مصدر (Noun)</th>
+                <th>اسم فاعل (Doer)</th>
+                <th>اسم مفعول (Object)</th>
+                <th>اسم مكان (Place)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge badge-amber">ك - ت - ب</span></td>
+                <td class="ar-cell">كَتَبَ</td>
+                <td class="ar-cell">يَكْتُبُ</td>
+                <td class="ar-cell">كِتَابَةٌ</td>
+                <td class="ar-cell">كَاتِبٌ</td>
+                <td class="ar-cell">مَكْتُوبٌ</td>
+                <td class="ar-cell">مَكْتَبٌ</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-teal">ع - ل - م</span></td>
+                <td class="ar-cell">عَلِمَ</td>
+                <td class="ar-cell">يَعْلَمُ</td>
+                <td class="ar-cell">عِلْمٌ</td>
+                <td class="ar-cell">عَالِمٌ</td>
+                <td class="ar-cell">مَعْلُومٌ</td>
+                <td class="ar-cell">مَعْلَمٌ</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-navy">ص - ن - ع</span></td>
+                <td class="ar-cell">صَنَعَ</td>
+                <td class="ar-cell">يَصْنَعُ</td>
+                <td class="ar-cell">صِنَاعَةٌ</td>
+                <td class="ar-cell">صَانِعٌ</td>
+                <td class="ar-cell">مَصْنُوعٌ</td>
+                <td class="ar-cell">مَصْنَعٌ</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Morphological Scale -->
+      <div class="block-space">
+        <div class="sub-heading">
+          <h3>٢. المِيزَانُ الصَّرْفِيُّ (ف - ع - ل)</h3>
+          <span class="en-tag">The Morphological Pattern Scale</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>الكلمة</th><th>الوزن الصرفي</th><th>نوع المشتق</th><th>المعنى (English)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="ar-cell">كَتَبَ</td><td class="ar-cell">فَعَلَ</td><td>فعل ماضٍ ثلاثي</td><td class="ltr">He wrote</td></tr>
+              <tr><td class="ar-cell">كَاتِبٌ</td><td class="ar-cell">فَاعِلٌ</td><td>اسم فاعل</td><td class="ltr">Writer / One who writes</td></tr>
+              <tr><td class="ar-cell">مَكْتُوبٌ</td><td class="ar-cell">مَفْعُولٌ</td><td>اسم مفعول</td><td class="ltr">Written / Letter</td></tr>
+              <tr><td class="ar-cell">مَكْتَبٌ</td><td class="ar-cell">مَفْعَلٌ</td><td>اسم مكان</td><td class="ltr">Desk / Office</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Singular / Dual / Plural -->
+      <div class="block-space">
+        <div class="sub-heading">
+          <h3>٣. الإِفْرَادُ وَالتَّثْنِيَةُ وَالجَمْعُ</h3>
+          <span class="en-tag">Singular, Dual &amp; Plurals</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>نوع الجمع</th><th>المفرد (1)</th><th>المثنى (2)</th><th>الجمع (3+)</th><th>ملاحظة مبسطة</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge badge-teal">جمع مذكر سالم</span></td>
+                <td class="ar-cell">مُعَلِّمٌ</td>
+                <td class="ar-cell">مُعَلِّمَانِ</td>
+                <td class="ar-cell">مُعَلِّمُونَ</td>
+                <td>زيادة (ون / ين) على آخر المفرد</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-amber">جمع مؤنث سالم</span></td>
+                <td class="ar-cell">مُعَلِّمَةٌ</td>
+                <td class="ar-cell">مُعَلِّمَتَانِ</td>
+                <td class="ar-cell">مُعَلِّمَاتٌ</td>
+                <td>حذف (ة) وإضافة (ات)</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-navy">جمع تكسير</span></td>
+                <td class="ar-cell">قَلَمٌ / كِتَابٌ</td>
+                <td class="ar-cell">قَلَمَانِ / كِتَابَانِ</td>
+                <td class="ar-cell">أَقْلَامٌ / كُتُبٌ</td>
+                <td>يتغير بناء المفرد في الجمع</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Masculine & Feminine -->
+      <div class="two-col-grid">
+        <div class="info-card">
+          <h4>المُذَكَّرُ <span class="badge badge-navy">Masculine</span></h4>
+          <p>الأصل في الاسم العربي أن يكون مذكراً ولا يحتاج إلى علامة تأنيث. مثل: <strong class="ar-script">وَلَدٌ، جَبَلٌ، قَمَرٌ، كِتَابٌ، نَجَّارٌ</strong>.</p>
+        </div>
+        <div class="info-card">
+          <h4>المُؤَنَّثُ <span class="badge badge-amber">Feminine (ة)</span></h4>
+          <p>من أشهر علاماته التاء المربوطة (<strong>ة / ـة</strong>) في آخر الاسم. مثل: <strong class="ar-script">مَدْرَسَةٌ، شَجَرَةٌ، قَلْعَةٌ، مُعَلِّمَةٌ، سَاقِيَةٌ</strong>.</p>
+        </div>
+      </div>
+
+      <div class="level-footer-nav">
+        <label for="lvl-2" class="nav-btn outline">السابق: المفردات</label>
+        <label for="lvl-4" class="nav-btn">التالي: علم النحو</label>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         LEVEL 4: علم النحو (Syntax & Grammar)
+         ====================================================================== -->
+    <section id="panel-lvl-4" class="level-panel">
+      <div class="level-banner navy">
+        <div>
+          <span class="level-kicker">المستوى الرابع من 7 · Level 4</span>
+          <h2>عِلْمُ النَّحْوِ وَتَرْكِيبُ الجُمْلَةِ وَالإِعْرَابُ</h2>
+          <p>كيف تترابط الكلمات لتكوين جملة عربية صحيحة ومفيدة؟ تعرّف على أقسام الكلمة، والجملة الاسمية، والجملة الفعلية، وحروف الجر، وعلامات الإعراب المبسطة.</p>
+        </div>
+      </div>
+
+      <!-- Parts of Speech -->
+      <div class="block-space">
+        <div class="sub-heading">
+          <h3>١. أَقْسَامُ الكَلِمَةِ</h3>
+          <span class="en-tag">Parts of Speech</span>
+        </div>
+        <div class="two-col-grid">
+          <div class="info-card">
+            <h4>الاسْمُ <span class="badge badge-teal">Noun</span></h4>
+            <p>يدل على إنسان أو حيوان أو نبات أو مكان أو شيء. علاماته: يقبل (الـ)، أو التنوين، أو حرف الجر. مثل: <strong class="ar-script">الشَّمْسُ، قَلَمٌ، فِي البَيْتِ</strong>.</p>
+          </div>
+          <div class="info-card">
+            <h4>الفِعْلُ <span class="badge badge-amber">Verb</span></h4>
+            <p>يدل على حدث مرتبط بزمن: ماضٍ (<strong class="ar-script">كَتَبَ</strong>)، مضارع (<strong class="ar-script">يَكْتُبُ</strong>)، أمر (<strong class="ar-script">اُكْتُبْ</strong>).</p>
+          </div>
+          <div class="info-card">
+            <h4>الحَرْفُ <span class="badge badge-navy">Particle</span></h4>
+            <p>كلمة لا يظهر معناها كاملاً إلا مع غيرها. مثل: <strong class="ar-script">فِي، عَلَى، مِنْ، إِلَى، وَ، ثُمَّ</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nominal & Verbal Sentences -->
+      <div class="block-space">
+        <div class="sub-heading">
+          <h3>٢. الجُمْلَةُ الاسْمِيَّةُ وَالجُمْلَةُ الفِعْلِيَّةُ</h3>
+          <span class="en-tag">Nominal &amp; Verbal Sentences with I'rab</span>
+        </div>
+        <div class="two-col-grid">
+          <!-- Nominal -->
+          <div class="info-card">
+            <h4>الجُمْلَةُ الاسْمِيَّةُ <span class="badge badge-teal">تبدأ باسم</span></h4>
+            <p>تتكون من ركنين أساسيين: <strong>المبتدأ</strong> و<strong>الخبر</strong>، وكلاهما مرفوع بالضمة في المفرد.</p>
+            <div class="sentence-demo">
+              <div class="sentence-tokens">
+                <div class="token-box subj">
+                  <span class="token-word">العِلْمُ</span>
+                  <span class="token-role">مبتدأ مرفوع بالضمة</span>
+                </div>
+                <div class="token-box pred">
+                  <span class="token-word">نُورٌ</span>
+                  <span class="token-role">خبر مرفوع بالضمة</span>
+                </div>
+              </div>
+              <span class="gloss">Knowledge is light.</span>
+            </div>
+          </div>
+
+          <!-- Verbal -->
+          <div class="info-card">
+            <h4>الجُمْلَةُ الفِعْلِيَّةُ <span class="badge badge-amber">تبدأ بفعل</span></h4>
+            <p>تتكون من <strong>فعل</strong> و<strong>فاعل</strong> (مرفوع بالضمة)، وقد تحتاج إلى <strong>مفعول به</strong> (منصوب بالفتحة).</p>
+            <div class="sentence-demo">
+              <div class="sentence-tokens">
+                <div class="token-box pred">
+                  <span class="token-word">قَرَأَ</span>
+                  <span class="token-role">فعل ماضٍ مبني على الفتح</span>
+                </div>
+                <div class="token-box subj">
+                  <span class="token-word">الطَّالِبُ</span>
+                  <span class="token-role">فاعل مرفوع بالضمة</span>
+                </div>
+                <div class="token-box obj">
+                  <span class="token-word">الكِتَابَ</span>
+                  <span class="token-role">مفعول به منصوب بالفتحة</span>
+                </div>
+              </div>
+              <span class="gloss">The student read the book.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prepositions & Case Endings -->
+      <div class="two-col-grid">
+        <div class="info-card">
+          <h4>٣. حُرُوفُ الجَرِّ <span class="badge badge-teal">Prepositions</span></h4>
+          <p><strong>فِي، عَلَى، مِنْ، إِلَى، عَنْ، بِـ، لِـ</strong>. يأتي بعدها دائماً <strong>اسم مجرور بالكسرة</strong>.</p>
+          <div class="sentence-demo">
+            <div class="sentence-tokens">
+              <div class="token-box"><span class="token-word">فِي</span><span class="token-role">حرف جر</span></div>
+              <div class="token-box subj"><span class="token-word">المَدْرَسَةِ</span><span class="token-role">اسم مجرور بالكسرة</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h4>٤. الإِعْرَابُ المُبَسَّطُ <span class="badge badge-navy">Simplified Case Endings</span></h4>
+          <div class="table-wrap" style="margin-top:0.65rem; box-shadow:none;">
+            <table class="data-table" style="min-width:100%;">
+              <thead><tr><th>الحالة</th><th>العلامة</th><th>مثال</th></tr></thead>
+              <tbody>
+                <tr><td>الرفع</td><td>الضَّمَّةُ (ـُ)</td><td class="ar-cell">الطَّالِبُ</td></tr>
+                <tr><td>النصب</td><td>الفَتْحَةُ (ـَ)</td><td class="ar-cell">الكِتَابَ</td></tr>
+                <tr><td>الجر</td><td>الكَسْرَةُ (ـِ)</td><td class="ar-cell">البَيْتِ</td></tr>
+                <tr><td>الجزم (للفعل)</td><td>السُّكُونُ (ـْ)</td><td class="ar-cell">لَمْ يَكْتُبْ</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="level-footer-nav">
+        <label for="lvl-3" class="nav-btn outline">السابق: علم الصرف</label>
+        <label for="lvl-5" class="nav-btn">التالي: البلاغة والتعبير</label>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         LEVEL 5: البلاغة والتعبير وبناء الجمل (Rhetoric & Expression)
+         ====================================================================== -->
+    <section id="panel-lvl-5" class="level-panel">
+      <div class="level-banner amber">
+        <div>
+          <span class="level-kicker">المستوى الخامس من 7 · Level 5</span>
+          <h2>البَلَاغَةُ وَالتَّعْبِيرُ وَبِنَاءُ الجُمَلِ</h2>
+          <p>انتقل من الكلمة والجملة المفردة إلى الربط بين الأفكار، والأساليب اللغوية، ولمسات البلاغة اللطيفة، والحوارات اليومية.</p>
+        </div>
+      </div>
+
+      <!-- Connectors -->
+      <div class="block-space">
+        <div class="sub-heading"><h3>١. أَدَوَاتُ الرَّبْطِ</h3><span class="en-tag">Sentence Connectors</span></div>
+        <div class="vocab-grid">
+          <div class="vocab-card"><div class="vocab-word">وَ</div><div class="vocab-rule"></div><span class="gloss">and (wa)</span></div>
+          <div class="vocab-card"><div class="vocab-word">ثُمَّ</div><div class="vocab-rule"></div><span class="gloss">then (thumma)</span></div>
+          <div class="vocab-card"><div class="vocab-word">فَـ</div><div class="vocab-rule"></div><span class="gloss">so / immediately</span></div>
+          <div class="vocab-card"><div class="vocab-word">لَكِنْ</div><div class="vocab-rule"></div><span class="gloss">but (lakin)</span></div>
+          <div class="vocab-card"><div class="vocab-word">لِأَنَّ</div><div class="vocab-rule"></div><span class="gloss">because (li-anna)</span></div>
+          <div class="vocab-card"><div class="vocab-word">عِنْدَمَا</div><div class="vocab-rule"></div><span class="gloss">when ('indama)</span></div>
+        </div>
+      </div>
+
+      <!-- Sentence Styles -->
+      <div class="block-space">
+        <div class="sub-heading"><h3>٢. الأَسَالِيبُ اللُّغَوِيَّةُ</h3><span class="en-tag">Sentence Styles</span></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>الأسلوب</th><th>مثال عربي مشكول</th><th>English Meaning</th></tr></thead>
+            <tbody>
+              <tr><td><span class="badge badge-teal">الاستفهام</span></td><td class="ar-cell">مَا اسْمُكَ؟</td><td class="ltr">What is your name?</td></tr>
+              <tr><td><span class="badge badge-crimson">النفي</span></td><td class="ar-cell">لَا أُهْمِلُ دَرْسِي.</td><td class="ltr">I do not neglect my lesson.</td></tr>
+              <tr><td><span class="badge badge-amber">الأمر</span></td><td class="ar-cell">اِقْرَأْ بِصَوْتٍ وَاضِحٍ.</td><td class="ltr">Read in a clear voice.</td></tr>
+              <tr><td><span class="badge badge-crimson">النهي</span></td><td class="ar-cell">لَا تَكْذِبْ أَبَداً.</td><td class="ltr">Never lie.</td></tr>
+              <tr><td><span class="badge badge-navy">النداء</span></td><td class="ar-cell">يَا طَالِبُ، اِجْتَهِدْ.</td><td class="ltr">O student, work hard.</td></tr>
+              <tr><td><span class="badge badge-amber">التعجب</span></td><td class="ar-cell">مَا أَجْمَلَ السَّمَاءَ!</td><td class="ltr">How beautiful the sky is!</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Gentle Rhetoric -->
+      <div class="block-space">
+        <div class="sub-heading"><h3>٣. مُقَدِّمَةٌ لَطِيفَةٌ فِي البَلَاغَةِ</h3><span class="en-tag">Gentle Introduction to Rhetoric</span></div>
+        <div class="two-col-grid">
+          <div class="info-card">
+            <h4>التَّشْبِيهُ البَسِيطُ <span class="badge badge-amber">Simile</span></h4>
+            <p class="ar-script" style="font-size:1.45rem; font-weight:700; margin:0.35rem 0;">العِلْمُ نُورٌ / الجُنْدِيُّ كَالأَسَدِ</p>
+            <span class="gloss">Knowledge is light / The soldier is like a lion.</span>
+          </div>
+          <div class="info-card">
+            <h4>التَّرَادُفُ <span class="badge badge-teal">Synonyms</span></h4>
+            <p class="ar-script" style="font-size:1.45rem; font-weight:700; margin:0.35rem 0;">سَعِيدٌ = فَرِحٌ · جَمِيلٌ = حَسَنٌ</p>
+            <span class="gloss">Words with the same or very similar meaning.</span>
+          </div>
+          <div class="info-card">
+            <h4>التَّضَادُّ / الأَضْدَادُ <span class="badge badge-navy">Antonyms</span></h4>
+            <p class="ar-script" style="font-size:1.45rem; font-weight:700; margin:0.35rem 0;">نُورٌ ≠ ظَلَامٌ · كَبِيرٌ ≠ صَغِيرٌ</p>
+            <span class="gloss">Words with opposite meanings.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Dialogue -->
+      <div class="sub-heading"><h3>٤. حِوَارٌ يَوْمِيٌّ بَسِيطٌ</h3><span class="en-tag">Short Daily Dialogue</span></div>
+      <div class="dialogue-box">
+        <div class="dl-line speaker-a">
+          <div class="dl-speaker">أَحْمَدُ (Ahmad):</div>
+          <div class="dl-ar">السَّلَامُ عَلَيْكُمْ، أَيْنَ تَذْهَبُ صَبَاحاً؟</div>
+          <span class="gloss">Peace be upon you, where are you going in the morning?</span>
+        </div>
+        <div class="dl-line speaker-b">
+          <div class="dl-speaker">سَالِمٌ (Salim):</div>
+          <div class="dl-ar">وَعَلَيْكُمُ السَّلَامُ، أَذْهَبُ إِلَى المَدْرَسَةِ لِأَتَعَلَّمَ اللُّغَةَ العَرَبِيَّةَ.</div>
+          <span class="gloss">And upon you be peace, I am going to school to learn the Arabic language.</span>
+        </div>
+        <div class="dl-line speaker-a">
+          <div class="dl-speaker">أَحْمَدُ (Ahmad):</div>
+          <div class="dl-ar">مَا أَجْمَلَ العِلْمَ! هَلْ نَقْرَأُ الدَّرْسَ مَعاً؟</div>
+          <span class="gloss">How wonderful knowledge is! Shall we read the lesson together?</span>
+        </div>
+        <div class="dl-line speaker-b">
+          <div class="dl-speaker">سَالِمٌ (Salim):</div>
+          <div class="dl-ar">نَعَمْ، بِكُلِّ سُرُورٍ.</div>
+          <span class="gloss">Yes, with great pleasure.</span>
+        </div>
+      </div>
+
+      <div class="level-footer-nav">
+        <label for="lvl-4" class="nav-btn outline">السابق: علم النحو</label>
+        <label for="lvl-6" class="nav-btn">التالي: الألعاب والاختبارات</label>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         LEVEL 6: التدريبات والألعاب والتحديات (Pure-CSS Games & Quizzes)
+         ====================================================================== -->
+    <section id="panel-lvl-6" class="level-panel">
+      <div class="level-banner">
+        <div>
+          <span class="level-kicker">المستوى السادس من 7 · Level 6</span>
+          <h2>التَّدْرِيبَاتُ وَالأَلْعَابُ وَالاخْتِبَارُ الشَّامِلُ</h2>
+          <p>راجع معلوماتك ببطاقات التقليب ثلاثية الأبعاد، ثم اختبر تقدمك عبر المستويات الأربعة الأولى من دون أي JavaScript.</p>
+        </div>
+      </div>
+
+      <!-- 3D Flip Cards -->
+      <div class="game-panel">
+        <h3>١. بِطَاقَاتُ المُرَاجَعَةِ التَّفَاعُلِيَّةِ (3D CSS Flip Cards)</h3>
+        <p class="game-lead">مرّر المؤشر أو اضغط على أي بطاقة لتنقلب وتكشف الجذر أو القاعدة أو المعنى.</p>
+        <div class="flip-grid">
+          <div>
+            <input type="checkbox" id="fc1" class="state-input">
+            <label for="fc1" class="flip-card"><div class="flip-inner"><div class="flip-front"><span class="flip-ar">كَاتِبٌ</span><span class="flip-tag">علم الصرف · اضغط للقلب</span></div><div class="flip-back"><span class="back-en">Writer (Active Participle)</span><span class="back-ph">Pattern: فَاعِلٌ</span><span class="back-note">الجذر: ك - ت - ب</span></div></div></label>
+          </div>
+          <div>
+            <input type="checkbox" id="fc2" class="state-input">
+            <label for="fc2" class="flip-card"><div class="flip-inner"><div class="flip-front"><span class="flip-ar">نَقْشٌ</span><span class="flip-tag">حضارات قديمة · اضغط للقلب</span></div><div class="flip-back"><span class="back-en">Inscription</span><span class="back-ph">naqsh</span><span class="back-note">كتابة محفورة على الحجر</span></div></div></label>
+          </div>
+          <div>
+            <input type="checkbox" id="fc3" class="state-input">
+            <label for="fc3" class="flip-card"><div class="flip-inner"><div class="flip-front"><span class="flip-ar">المُبْتَدَأُ</span><span class="flip-tag">علم النحو · اضغط للقلب</span></div><div class="flip-back"><span class="back-en">Subject of Nominal Sentence</span><span class="back-ph">Case: مرفوع بالضمة</span><span class="back-note">مثال: العِلْمُ نُورٌ</span></div></div></label>
+          </div>
+          <div>
+            <input type="checkbox" id="fc4" class="state-input">
+            <label for="fc4" class="flip-card"><div class="flip-inner"><div class="flip-front"><span class="flip-ar">مِيزَانٌ</span><span class="flip-tag">التجارة · اضغط للقلب</span></div><div class="flip-back"><span class="back-en">Scale / Balance</span><span class="back-ph">mizan</span><span class="back-note">يستخدمه التاجر في السوق</span></div></div></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comprehensive Multiple-Choice Quiz -->
+      <div class="game-panel">
+        <h3>٢. الاخْتِبَارُ التَّدَرُّجِيُّ الشَّامِلُ (المستويات 1 إلى 4)</h3>
+        <p class="game-lead">اختر الإجابة الصحيحة لكل سؤال لتظهر لك التغذية الراجعة الفورية.</p>
+        <div class="quiz-grid">
+          <!-- Q1 -->
+          <div class="quiz-item">
+            <span class="quiz-level">المستوى 1 · الحروف والحركات</span>
+            <div class="quiz-q">مَا الحَرَكَةُ الَّتِي تَمْنَعُ الصَّوْتَ (وَقْفَة)؟</div>
+            <div class="quiz-sub">Which mark indicates no vowel?</div>
+            <input type="radio" name="q1" id="q1-a" class="state-input">
+            <input type="radio" name="q1" id="q1-b" class="state-input">
+            <input type="radio" name="q1" id="q1-c" class="state-input">
+            <div class="quiz-choices">
+              <label for="q1-a" class="quiz-opt"><span>السُّكُونُ (ـْ)</span><span class="ltr">Sukun</span></label>
+              <label for="q1-b" class="quiz-opt"><span>الفَتْحَةُ (ـَ)</span><span class="ltr">Fatha</span></label>
+              <label for="q1-c" class="quiz-opt"><span>الضَّمَّةُ (ـُ)</span><span class="ltr">Damma</span></label>
+            </div>
+            <div class="fb ok fb-1-ok">أحسنت! السكونُ يُوضع فوق الحرف للدلالة على عدم وجود حركة.</div>
+            <div class="fb err fb-1-err">حاول مرة أخرى. الفتحة والضمة حركتان صوتيتان.</div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="quiz-item">
+            <span class="quiz-level">المستوى 2 · المفردات</span>
+            <div class="quiz-q">مَا مَعْنَى «مَعْبَدٌ»؟</div>
+            <div class="quiz-sub">Meaning of <span class="phonetic">ma'bad</span> (Ancient Civilizations)</div>
+            <input type="radio" name="q2" id="q2-a" class="state-input">
+            <input type="radio" name="q2" id="q2-b" class="state-input">
+            <input type="radio" name="q2" id="q2-c" class="state-input">
+            <div class="quiz-choices">
+              <label for="q2-a" class="quiz-opt"><span>نهر واسع</span><span class="ltr">River</span></label>
+              <label for="q2-b" class="quiz-opt"><span>بناء أثري قديم</span><span class="ltr">Temple</span></label>
+              <label for="q2-c" class="quiz-opt"><span>نجم لامع</span><span class="ltr">Star</span></label>
+            </div>
+            <div class="fb ok fb-2-ok">إجابة صحيحة! المعبدُ بناءٌ أثريٌّ قديمٌ.</div>
+            <div class="fb err fb-2-err">حاول مرة أخرى. إنها كلمة مرتبطة بالحضارات القديمة.</div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="quiz-item">
+            <span class="quiz-level">المستوى 3 · علم الصرف</span>
+            <div class="quiz-q">مَا وَزْنُ كَلِمَةِ «مَصْنَعٌ»؟</div>
+            <div class="quiz-sub">What is the morphological pattern?</div>
+            <input type="radio" name="q3" id="q3-a" class="state-input">
+            <input type="radio" name="q3" id="q3-b" class="state-input">
+            <input type="radio" name="q3" id="q3-c" class="state-input">
+            <div class="quiz-choices">
+              <label for="q3-a" class="quiz-opt"><span>فَاعِلٌ</span><span class="ar-script">فَاعِلٌ</span></label>
+              <label for="q3-b" class="quiz-opt"><span>فَعَلَ</span><span class="ar-script">فَعَلَ</span></label>
+              <label for="q3-c" class="quiz-opt"><span>مَفْعَلٌ</span><span class="ar-script">مَفْعَلٌ</span></label>
+            </div>
+            <div class="fb ok fb-3-ok">ممتاز! «مَصْنَعٌ» اسم مكان على وزن «مَفْعَلٌ» من الجذر (ص-ن-ع).</div>
+            <div class="fb err fb-3-err">حاول مرة أخرى. الكلمة تدل على مكان الصناعة وتبدأ بميم مفتوحة.</div>
+          </div>
+
+          <!-- Q4 -->
+          <div class="quiz-item">
+            <span class="quiz-level">المستوى 3 · الجمع</span>
+            <div class="quiz-q">أَيُّ الكَلِمَاتِ «جَمْعُ تَكْسِيرٍ»؟</div>
+            <div class="quiz-sub">Which word is a broken plural?</div>
+            <input type="radio" name="q4" id="q4-a" class="state-input">
+            <input type="radio" name="q4" id="q4-b" class="state-input">
+            <input type="radio" name="q4" id="q4-c" class="state-input">
+            <div class="quiz-choices">
+              <label for="q4-a" class="quiz-opt"><span>أَقْلَامٌ</span><span class="ltr">Pens</span></label>
+              <label for="q4-b" class="quiz-opt"><span>مُعَلِّمُونَ</span><span class="ltr">Teachers (m.)</span></label>
+              <label for="q4-c" class="quiz-opt"><span>مُعَلِّمَاتٌ</span><span class="ltr">Teachers (f.)</span></label>
+            </div>
+            <div class="fb ok fb-4-ok">صحيح! «أَقْلَامٌ» جمع تكسير لأن صورة المفرد (قَلَم) تغيرت.</div>
+            <div class="fb err fb-4-err">حاول مرة أخرى. ابحث عن الكلمة التي لا تنتهي بـ (ون) أو (ات).</div>
+          </div>
+
+          <!-- Q5 -->
+          <div class="quiz-item">
+            <span class="quiz-level">المستوى 4 · علم النحو</span>
+            <div class="quiz-q">مَا إِعْرَابُ «الطَّالِبُ» فِي «قَرَأَ الطَّالِبُ»؟</div>
+            <div class="quiz-sub">Grammatical role of the underlined word</div>
+            <input type="radio" name="q5" id="q5-a" class="state-input">
+            <input type="radio" name="q5" id="q5-b" class="state-input">
+            <input type="radio" name="q5" id="q5-c" class="state-input">
+            <div class="quiz-choices">
+              <label for="q5-a" class="quiz-opt"><span>مفعول به منصوب</span><span class="ltr">Object</span></label>
+              <label for="q5-b" class="quiz-opt"><span>فاعل مرفوع بالضمة</span><span class="ltr">Subject / Doer</span></label>
+              <label for="q5-c" class="quiz-opt"><span>اسم مجرور</span><span class="ltr">Genitive</span></label>
+            </div>
+            <div class="fb ok fb-5-ok">أحسنت! الطالبُ هو من قام بفعل القراءة، فهو فاعل مرفوع بالضمة.</div>
+            <div class="fb err fb-5-err">حاول مرة أخرى. اسأل نفسك: من الذي قرأ؟</div>
+          </div>
+
+          <!-- Q6 -->
+          <div class="quiz-item">
+            <span class="quiz-level">المستوى 4 · حروف الجر</span>
+            <div class="quiz-q">مَا عَلَامَةُ الاسْمِ بَعْدَ «فِي»؟</div>
+            <div class="quiz-sub">Case ending after a preposition</div>
+            <input type="radio" name="q6" id="q6-a" class="state-input">
+            <input type="radio" name="q6" id="q6-b" class="state-input">
+            <input type="radio" name="q6" id="q6-c" class="state-input">
+            <div class="quiz-choices">
+              <label for="q6-a" class="quiz-opt"><span>الضَّمَّةُ (رفع)</span><span class="ltr">Damma</span></label>
+              <label for="q6-b" class="quiz-opt"><span>الفَتْحَةُ (نصب)</span><span class="ltr">Fatha</span></label>
+              <label for="q6-c" class="quiz-opt"><span>الكَسْرَةُ (جر)</span><span class="ltr">Kasra</span></label>
+            </div>
+            <div class="fb ok fb-6-ok">ممتاز! الاسم بعد حرف الجر يكون مجروراً وعلامة جره الكسرة.</div>
+            <div class="fb err fb-6-err">حاول مرة أخرى. حروف الجر تجر الاسم بعدها بالكسرة.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="level-footer-nav">
+        <label for="lvl-5" class="nav-btn outline">السابق: البلاغة والتعبير</label>
+        <label for="lvl-6" class="nav-btn">التالي: القصص</label>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         LEVEL 7: القصص (Timed Vowelized Stories)
+         ====================================================================== -->
+    <section id="panel-lvl-7" class="level-panel">
+      <div class="level-banner amber">
+        <div>
+          <span class="level-kicker">المرحلة السابعة · Timed Stories</span>
+          <h2>القِصَصُ القَصِيرَةُ المَشْكُولَةُ</h2>
+          <p>اقرأ القصة بصوت واضح قبل انتهاء شريط الوقت. المؤقت يعمل بتقنية CSS الخالصة مع زر تشغيل وإيقاف مؤقت/استئناف.</p>
+        </div>
+      </div>
+
+      <!-- Story 1 -->
+      <article class="story-card">
+        <div class="story-head">
+          <h3>١. الفَلَّاحُ وَالسَّاقِيَةُ وَالخَبَّازُ</h3>
+          <span class="time-pill">60 ثانية</span>
+        </div>
+        <input type="checkbox" id="st1-start" class="state-input">
+        <input type="checkbox" id="st1-pause" class="state-input">
+        <div class="timer-toolbar">
+          <label for="st1-start" class="timer-btn">تشغيل المؤقت (60 ث)</label>
+          <label for="st1-pause" class="timer-btn pause">إيقاف مؤقت / استئناف</label>
+        </div>
+        <div class="timer-track"><div class="timer-bar"></div></div>
+        <p class="story-text">
+          وَصَلَتْ رِحْلَةُ التَّاجِرِ إِلَى مَدِينَةٍ قَدِيمَةٍ فَوْقَ التَّلِّ. كَانَ المِيزَانُ فِي السُّوقِ عَادِلاً،
+          فَبَاعَ التَّاجِرُ القُمَاشَ وَاشْتَرَى أَوَانِيَ مَصْنُوعَةً مِنَ الطِّينِ.
+          وَقَرْبَ السُّورِ، كَتَبَ الكَاتِبُ بِقَلَمِهِ قِصَّةَ المَدِينَةِ لِيَتَعَلَّمَ مِنْهَا الأَبْنَاءُ.
+        </p>
+        <div class="glossary-row">
+          <span class="gloss-chip"><strong>مَدِينَةٌ</strong> — City</span>
+          <span class="gloss-chip"><strong>مِيزَانٌ</strong> — Scale</span>
+          <span class="gloss-chip"><strong>سُورٌ</strong> — Wall</span>
+          <span class="gloss-chip"><strong>طِينٌ</strong> — Clay</span>
+        </div>
+        <div class="story-summary"><strong>Summary:</strong> A merchant reaches an ancient city, trades cloth and clay vessels using a fair scale, while a scribe records the city's story.</div>
+        <details class="story-check">
+          <summary>سؤال الفهم: ماذا اشترى التاجر من السوق؟</summary>
+          <div>اشترى التاجرُ أوانيَ مصنوعةً من الطين.</div>
+        </details>
+      </article>
+
+      <!-- Story 2 -->
+      <article class="story-card">
+        <div class="story-head">
+          <h3>٢. القَافِلَةُ وَالمَدِينَةُ القَدِيمَةُ</h3>
+          <span class="time-pill">90 ثانية</span>
+        </div>
+        <input type="checkbox" id="st2-start" class="state-input">
+        <input type="checkbox" id="st2-pause" class="state-input">
+        <div class="timer-toolbar">
+          <label for="st2-start" class="timer-btn">تشغيل المؤقت (90 ث)</label>
+          <label for="st2-pause" class="timer-btn pause">إيقاف مؤقت / استئناف</label>
+        </div>
+        <div class="timer-track"><div class="timer-bar"></div></div>
+        <p class="story-text">
+          وَصَلَتْ قَافِلَةُ التَّاجِرِ إِلَى قَلْعَةٍ قَدِيمَةٍ فَوْقَ التَّلِّ. كَانَ المِيزَانُ فِي السُّوقِ عَادِلاً،
+          فَبَاعَ التَّاجِرُ القُمَاشَ وَاشْتَرَى الخَزَفَ وَالفَخَّارَ المَصْنُوعَ مِنَ الطِّينِ.
+          وَقَرْبَ المِسَلَّةِ، كَتَبَ الكَاتِبُ بِالحِبْرِ عَلَى البَرْدِيِّ قِصَّةَ المَدِينَةِ لِيَتَعَلَّمَ مِنْهَا الأَبْنَاءُ.
+        </p>
+        <div class="glossary-row">
+          <span class="gloss-chip"><strong>قَافِلَةٌ</strong> — Caravan</span>
+          <span class="gloss-chip"><strong>مِيزَانٌ</strong> — Scale</span>
+          <span class="gloss-chip"><strong>مِسَلَّةٌ</strong> — Obelisk</span>
+          <span class="gloss-chip"><strong>بَرْدِيٌّ</strong> — Papyrus</span>
+        </div>
+        <div class="story-summary"><strong>Summary:</strong> A merchant's caravan reaches an ancient citadel, trades cloth and pottery using a fair scale, while a scribe records the city's story with ink on papyrus.</div>
+        <details class="story-check">
+          <summary>سؤال الفهم: ماذا اشترى التاجر من السوق؟</summary>
+          <div>اشترى التاجرُ الخزفَ والفخّارَ المصنوعَ من الطين.</div>
+        </details>
+      </article>
+
+      <!-- Story 3 -->
+      <article class="story-card">
+        <div class="story-head">
+          <h3>٣. تَأَمُّلُ النُّجُومِ وَالقَمَرِ</h3>
+          <span class="time-pill">120 ثانية</span>
+        </div>
+        <input type="checkbox" id="st3-start" class="state-input">
+        <input type="checkbox" id="st3-pause" class="state-input">
+        <div class="timer-toolbar">
+          <label for="st3-start" class="timer-btn">تشغيل المؤقت (120 ث)</label>
+          <label for="st3-pause" class="timer-btn pause">إيقاف مؤقت / استئناف</label>
+        </div>
+        <div class="timer-track"><div class="timer-bar"></div></div>
+        <p class="story-text">
+          عِنْدَمَا يَغِيبُ النَّهَارُ وَيَأْتِي اللَّيْلُ، يَقِفُ الإِنْسَانُ فَوْقَ الأَرْضِ وَيَنْظُرُ إِلَى السَّمَاءِ الصَّافِيَةِ.
+          يَرَى القَمَرَ مُنِيراً وَالنُّجُومَ تَلْمَعُ فِي المَجَرَّةِ الوَاسِعَةِ.
+          سَأَلَ الطِّفْلُ أُمَّهُ: هَلِ الأَرْضُ كَوْكَبٌ؟ قَالَتِ الأُمُّ: نَعَمْ، الأَرْضُ كَوْكَبُنَا الَّذِي نَعِيشُ عَلَيْهِ مَعَ النَّبَاتِ وَالحَيَوَانِ،
+          وَفَوْقَهُ الشَّمْسُ تُضِيءُ نَهَارَنَا وَالقَمَرُ يُنِيرُ لَيْلَنَا.
+        </p>
+        <div class="glossary-row">
+          <span class="gloss-chip"><strong>كَوْكَبٌ</strong> — Planet</span>
+          <span class="gloss-chip"><strong>مَجَرَّةٌ</strong> — Galaxy</span>
+          <span class="gloss-chip"><strong>النُّجُومُ</strong> — Stars</span>
+          <span class="gloss-chip"><strong>السَّمَاءُ</strong> — Sky</span>
+        </div>
+        <div class="story-summary"><strong>Summary:</strong> Under the clear night sky, a child asks his mother about the Earth, moon, and stars, learning that our planet is home to humans, plants, and animals.</div>
+        <details class="story-check">
+          <summary>سؤال الفهم: ماذا قالت الأم عن الأرض؟</summary>
+          <div>قالت الأم: الأرضُ كوكبُنا الذي نعيشُ عليه مع النباتِ والحيوان.</div>
+        </details>
+      </article>
+
+      <div class="level-footer-nav">
+        <label for="lvl-6" class="nav-btn outline">السابق: الألعاب والاختبارات</label>
+        <label for="lvl-1" class="nav-btn">العودة إلى المستوى الأول</label>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="academy-footer">
+    <div class="container">
+      <p><strong>أَكَادِيمِيَّةُ اللُّغَةِ العَرَبِيَّةِ التَّدَرُّجِيَّةُ</strong> — منهج متكامل من الحروف إلى الصرف والنحو والبلاغة والقصص.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
